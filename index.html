@@ -1,0 +1,1800 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دليل احتراف الذكاء الاصطناعي - MASTER AI محمود مبارك سيد</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0e1a;
+            --bg-secondary: #111827;
+            --bg-card: #1a2332;
+            --bg-hover: #1f2937;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --text-dim: #64748b;
+            --accent-purple: #8b5cf6;
+            --accent-gold: #f59e0b;
+            --accent-cyan: #06b6d4;
+            --accent-green: #10b981;
+            --accent-rose: #f43f5e;
+            --border-color: #1e293b;
+            --border-light: #334155;
+            --sidebar-width: 320px;
+            --header-height: 60px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            line-height: 1.9;
+            overflow-x: hidden;
+        }
+
+        /* Scroll Progress */
+        #progress-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 4px;
+            background: var(--bg-secondary);
+            z-index: 9999;
+        }
+        #progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple), var(--accent-gold));
+            width: 0%;
+            transition: width 0.1s;
+            box-shadow: 0 0 10px var(--accent-purple);
+        }
+
+        /* Mobile Menu Toggle */
+        .menu-toggle {
+            display: none;
+            position: fixed;
+            top: 15px; right: 15px;
+            z-index: 1001;
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            color: var(--accent-gold);
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        /* Sidebar */
+        aside.sidebar {
+            width: var(--sidebar-width);
+            background: linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+            border-left: 1px solid var(--border-color);
+            position: fixed;
+            top: 0; bottom: 0; right: 0;
+            overflow-y: auto;
+            padding: 25px 18px;
+            z-index: 100;
+            scrollbar-width: thin;
+            scrollbar-color: var(--accent-purple) var(--bg-secondary);
+        }
+        aside.sidebar::-webkit-scrollbar { width: 6px; }
+        aside.sidebar::-webkit-scrollbar-track { background: var(--bg-secondary); }
+        aside.sidebar::-webkit-scrollbar-thumb { background: var(--accent-purple); border-radius: 3px; }
+
+        .author-badge {
+            text-align: center;
+            padding: 20px 15px;
+            background: linear-gradient(135deg, rgba(139,92,246,0.15), rgba(245,158,11,0.1));
+            border: 1px solid rgba(139,92,246,0.3);
+            border-radius: 16px;
+            margin-bottom: 25px;
+            position: relative;
+            overflow: hidden;
+        }
+        .author-badge::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(139,92,246,0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+        .author-badge h3 {
+            color: var(--accent-gold);
+            font-size: 1.2rem;
+            font-weight: 900;
+            margin-bottom: 5px;
+            position: relative;
+        }
+        .author-badge p {
+            color: var(--accent-cyan);
+            font-size: 0.9rem;
+            font-weight: 700;
+            position: relative;
+        }
+        .author-badge small {
+            display: block;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px solid var(--border-light);
+            position: relative;
+        }
+
+        .nav-section { margin-bottom: 18px; }
+        .nav-section-title {
+            font-size: 0.8rem;
+            font-weight: 900;
+            color: var(--accent-cyan);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            padding-right: 12px;
+            border-right: 3px solid var(--accent-cyan);
+        }
+        .nav-links { list-style: none; }
+        .nav-links li a {
+            display: block;
+            padding: 7px 12px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.82rem;
+            border-radius: 8px;
+            transition: all 0.25s ease;
+            border-right: 2px solid transparent;
+        }
+        .nav-links li a:hover, .nav-links li a.active {
+            background: rgba(139,92,246,0.12);
+            color: var(--text-main);
+            border-right-color: var(--accent-purple);
+            padding-right: 18px;
+        }
+
+        /* Main Content */
+        main.content {
+            margin-right: var(--sidebar-width);
+            min-height: 100vh;
+        }
+
+        /* Hero */
+        .hero {
+            text-align: center;
+            padding: 80px 40px 60px;
+            background: 
+                radial-gradient(ellipse at top, rgba(139,92,246,0.15) 0%, transparent 60%),
+                radial-gradient(ellipse at bottom right, rgba(245,158,11,0.08) 0%, transparent 50%),
+                linear-gradient(180deg, rgba(17,24,39,0.8) 0%, var(--bg-primary) 100%);
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent-purple), var(--accent-gold), transparent);
+        }
+        .hero-badge {
+            display: inline-block;
+            background: rgba(139,92,246,0.15);
+            border: 1px solid rgba(139,92,246,0.3);
+            color: var(--accent-purple);
+            padding: 6px 20px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            letter-spacing: 1px;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #fff 0%, var(--accent-gold) 50%, var(--accent-purple) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+        .hero .subtitle {
+            color: var(--text-muted);
+            font-size: 1.15rem;
+            max-width: 600px;
+            margin: 0 auto 25px;
+        }
+        .hero-tags {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .hero-tags span {
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+        .tag-purple { background: var(--accent-purple); color: #fff; }
+        .tag-gold { background: var(--accent-gold); color: #000; }
+        .tag-cyan { background: rgba(6,182,212,0.2); color: var(--accent-cyan); border: 1px solid rgba(6,182,212,0.3); }
+
+        /* Sections */
+        section.book-section {
+            padding: 50px 60px;
+            max-width: 900px;
+        }
+        section.book-section + section.book-section {
+            border-top: 1px solid var(--border-color);
+        }
+
+        h2.section-header {
+            font-size: 1.9rem;
+            color: var(--accent-gold);
+            font-weight: 900;
+            margin-bottom: 35px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid;
+            border-image: linear-gradient(90deg, var(--accent-purple), var(--accent-gold)) 1;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* Lesson Cards */
+        .lesson-card {
+            background: linear-gradient(145deg, var(--bg-card), rgba(17,24,39,0.8));
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 30px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        .lesson-card::before {
+            content: '';
+            position: absolute;
+            top: 0; right: 0;
+            width: 4px; height: 100%;
+            background: linear-gradient(180deg, var(--accent-cyan), var(--accent-purple));
+            border-radius: 0 16px 16px 0;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .lesson-card:hover {
+            border-color: var(--border-light);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+        .lesson-card:hover::before { opacity: 1; }
+
+        .lesson-number {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan));
+            color: #fff;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 900;
+            margin-bottom: 12px;
+        }
+        .lesson-title {
+            font-size: 1.35rem;
+            color: var(--accent-cyan);
+            font-weight: 900;
+            margin-bottom: 18px;
+            line-height: 1.4;
+        }
+        .lesson-card p {
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            text-align: justify;
+        }
+        .lesson-card p strong { color: var(--text-main); }
+        .lesson-card ul, .lesson-card ol {
+            margin: 15px 25px 15px 0;
+            color: var(--text-muted);
+        }
+        .lesson-card li { margin-bottom: 8px; }
+        .lesson-card li strong { color: var(--accent-gold); }
+
+        /* Special Boxes */
+        .info-box {
+            background: rgba(6,182,212,0.08);
+            border-right: 4px solid var(--accent-cyan);
+            border-radius: 10px;
+            padding: 18px 22px;
+            margin: 20px 0;
+            position: relative;
+        }
+        .info-box::before {
+            content: '💡';
+            position: absolute;
+            top: -12px; right: 15px;
+            background: var(--bg-card);
+            padding: 0 8px;
+            font-size: 1.2rem;
+        }
+        .info-box strong { color: var(--accent-cyan); }
+
+        .wisdom-box {
+            background: rgba(245,158,11,0.08);
+            border-right: 4px solid var(--accent-gold);
+            border-radius: 10px;
+            padding: 20px 22px;
+            margin: 20px 0;
+            font-style: italic;
+            color: var(--accent-gold);
+            font-size: 1.05rem;
+            line-height: 1.8;
+            position: relative;
+        }
+        .wisdom-box::before {
+            content: '"';
+            font-size: 3rem;
+            position: absolute;
+            top: -10px; right: 10px;
+            color: rgba(245,158,11,0.2);
+            font-family: Georgia, serif;
+        }
+
+        .exercise-box {
+            background: rgba(139,92,246,0.08);
+            border: 1px dashed rgba(139,92,246,0.4);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .exercise-box strong {
+            color: var(--accent-purple);
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        .warning-box {
+            background: rgba(244,63,94,0.08);
+            border-right: 4px solid var(--accent-rose);
+            border-radius: 10px;
+            padding: 18px 22px;
+            margin: 20px 0;
+        }
+        .warning-box strong { color: var(--accent-rose); }
+
+        .success-box {
+            background: rgba(16,185,129,0.08);
+            border-right: 4px solid var(--accent-green);
+            border-radius: 10px;
+            padding: 18px 22px;
+            margin: 20px 0;
+        }
+        .success-box strong { color: var(--accent-green); }
+
+        /* Tables */
+        .table-wrap { overflow-x: auto; margin: 20px 0; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+        th {
+            background: rgba(139,92,246,0.15);
+            color: var(--accent-gold);
+            padding: 14px 16px;
+            text-align: right;
+            font-weight: 700;
+            border-bottom: 2px solid var(--accent-purple);
+        }
+        td {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-muted);
+        }
+        tr:hover td { background: rgba(139,92,246,0.05); }
+
+        /* Code blocks */
+        code {
+            background: rgba(139,92,246,0.15);
+            color: var(--accent-gold);
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.9em;
+        }
+        pre {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-light);
+            border-radius: 10px;
+            padding: 20px;
+            overflow-x: auto;
+            margin: 15px 0;
+            direction: ltr;
+            text-align: left;
+        }
+        pre code {
+            background: none;
+            color: var(--accent-cyan);
+            font-size: 0.85rem;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 50px 20px;
+            border-top: 1px solid var(--border-color);
+            background: linear-gradient(180deg, var(--bg-primary), var(--bg-secondary));
+        }
+        footer p { color: var(--text-dim); font-size: 0.9rem; }
+        footer .heart { color: var(--accent-rose); }
+
+        /* Back to top */
+        .back-to-top {
+            position: fixed;
+            bottom: 25px; left: 25px;
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan));
+            color: #fff;
+            width: 45px; height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: all 0.3s;
+            z-index: 99;
+            border: none;
+            font-size: 1.2rem;
+        }
+        .back-to-top.visible { opacity: 1; }
+        .back-to-top:hover { transform: translateY(-3px); box-shadow: 0 5px 20px rgba(139,92,246,0.4); }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .menu-toggle { display: block; }
+            aside.sidebar {
+                transform: translateX(100%);
+                transition: transform 0.3s ease;
+                width: 280px;
+            }
+            aside.sidebar.open { transform: translateX(0); }
+            main.content { margin-right: 0; }
+            section.book-section { padding: 30px 20px; }
+            .hero { padding: 60px 20px 40px; }
+            .hero h1 { font-size: 2rem; }
+            .hero .subtitle { font-size: 1rem; }
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 1.6rem; }
+            .lesson-card { padding: 20px; }
+            .lesson-title { font-size: 1.1rem; }
+            h2.section-header { font-size: 1.4rem; }
+        }
+
+        /* Print styles */
+        @media print {
+            aside.sidebar, .menu-toggle, .back-to-top { display: none; }
+            main.content { margin-right: 0; }
+            .lesson-card { break-inside: avoid; page-break-inside: avoid; }
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+
+    <div id="progress-container"><div id="progress-bar"></div></div>
+    <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+    <button class="back-to-top" id="backToTop" onclick="scrollToTop()">↑</button>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="author-badge">
+            <h3>محمود مبارك سيد</h3>
+            <p>MASTER AI</p>
+            <small>📖 نسخة رقمية مجانية لوجه الله</small>
+        </div>
+
+        <div class="nav-section">
+            <div class="nav-section-title">البداية</div>
+            <ul class="nav-links">
+                <li><a href="#intro" onclick="closeSidebar()">📖 المقدمة الرسمية</a></li>
+            </ul>
+        </div>
+
+        <div class="nav-section">
+            <div class="nav-section-title">الفصل الأول: المفاهيم والأساسيات</div>
+            <ul class="nav-links">
+                <li><a href="#lesson-1" onclick="closeSidebar()">🔹 الدرس 1: ما هو الذكاء الاصطناعي</a></li>
+                <li><a href="#lesson-2" onclick="closeSidebar()">🔹 الدرس 2: تاريخ وتطور الذكاء الاصطناعي</a></li>
+                <li><a href="#lesson-3" onclick="closeSidebar()">🔹 الدرس 3: أنواع الذكاء الاصطناعي</a></li>
+                <li><a href="#lesson-4" onclick="closeSidebar()">🔹 الدرس 4: كيف يعمل النموذج اللغوي الكبير</a></li>
+                <li><a href="#lesson-5" onclick="closeSidebar()">🔹 الدرس 5: الـ Tokens ونافذة السياق</a></li>
+                <li><a href="#lesson-6" onclick="closeSidebar()">🔹 الدرس 6: جودة الإجابة = جودة السؤال</a></li>
+            </ul>
+        </div>
+
+        <div class="nav-section">
+            <div class="nav-section-title">الفصل الثاني: دليل ChatGPT الشامل</div>
+            <ul class="nav-links">
+                <li><a href="#lesson-7" onclick="closeSidebar()">🔹 الدرس 7: إنشاء الحساب والواجهة</a></li>
+                <li><a href="#lesson-8" onclick="closeSidebar()">🔹 الدرس 8: كتابة أول Prompt احترافي</a></li>
+                <li><a href="#lesson-9" onclick="closeSidebar()">🔹 الدرس 9: توليد المحتوى النصي</a></li>
+                <li><a href="#lesson-10" onclick="closeSidebar()">🔹 الدرس 10: تلخيص المستندات</a></li>
+                <li><a href="#lesson-11" onclick="closeSidebar()">🔹 الدرس 11: الترجمة الذكية</a></li>
+                <li><a href="#lesson-12" onclick="closeSidebar()">🔹 الدرس 12: البرمجة والتحليل الرقمي</a></li>
+            </ul>
+        </div>
+
+        <div class="nav-section">
+            <div class="nav-section-title">الفصل الثالث: هندسة الأوامر المتقدمة</div>
+            <ul class="nav-links">
+                <li><a href="#lesson-13" onclick="closeSidebar()">🔹 الدرس 13: هيكل العناصر الخمسة</a></li>
+                <li><a href="#lesson-14" onclick="closeSidebar()">🔹 الدرس 14: تعيين الأدوار وبناء الشخصيات</a></li>
+                <li><a href="#lesson-15" onclick="closeSidebar()">🔹 الدرس 15: تقنية سلسلة الأفكار</a></li>
+                <li><a href="#lesson-16" onclick="closeSidebar()">🔹 الدرس 16: الأوامر السلبية وشجرة الأفكار</a></li>
+                <li><a href="#lesson-17" onclick="closeSidebar()">🔹 الدرس 17: الهندسة العكسية للأوامر</a></li>
+            </ul>
+        </div>
+
+        <div class="nav-section">
+            <div class="nav-section-title">الفصل الرابع: الأدوات المساندة</div>
+            <ul class="nav-links">
+                <li><a href="#lesson-18" onclick="closeSidebar()">🔹 الدرس 18: توليد الصور بالذكاء الاصطناعي</a></li>
+                <li><a href="#lesson-19" onclick="closeSidebar()">🔹 الدرس 19: هندسة الصوت وتوليد الكلام</a></li>
+                <li><a href="#lesson-20" onclick="closeSidebar()">🔹 الدرس 20: إنتاج الفيديو بالذكاء الاصطناعي</a></li>
+                <li><a href="#lesson-21" onclick="closeSidebar()">🔹 الدرس 21: أدوات الإنتاجية</a></li>
+                <li><a href="#lesson-22" onclick="closeSidebar()">🔹 الدرس 22: إعداد الكتب الرقمية</a></li>
+            </ul>
+        </div>
+
+        <div class="nav-section">
+            <div class="nav-section-title">الفصل الخامس: الأخلاقيات والمستقبل</div>
+            <ul class="nav-links">
+                <li><a href="#lesson-23" onclick="closeSidebar()">🔹 الدرس 23: أخلاقيات الذكاء الاصطناعي</a></li>
+                <li><a href="#lesson-24" onclick="closeSidebar()">🔹 الدرس 24: الملكية الفكرية والخصوصية</a></li>
+                <li><a href="#lesson-25" onclick="closeSidebar()">🔹 الدرس 25: مستقبلك مع الذكاء الاصطناعي</a></li>
+                <li><a href="#outro" onclick="closeSidebar()">🏁 الخاتمة</a></li>
+            </ul>
+        </div>
+    </aside>
+
+    <main class="content">
+
+        <header class="hero">
+            <div class="hero-badge">📚 كتاب تعليمي شامل</div>
+            <h1>دليل احتراف الذكاء الاصطناعي التوليدي</h1>
+            <p class="subtitle">من الأسر الرقمي إلى احتراف الذكاء الاصطناعي في 30 يوماً</p>
+            <div class="hero-tags">
+                <span class="tag-purple">25 درساً كاملاً</span>
+                <span class="tag-gold">مجاني لوجه الله</span>
+                <span class="tag-cyan">5 فصول متكاملة</span>
+            </div>
+        </header>
+
+        <!-- المقدمة -->
+        <section id="intro" class="book-section">
+            <h2 class="section-header">📖 المقدمة الرسمية</h2>
+            <div class="lesson-card" style="border-right: 4px solid var(--accent-gold);">
+                <p style="font-size: 1.1rem; line-height: 2;"><strong>بسم الله الرحمن الرحيم</strong></p>
+                <p>الحمد لله الذي علّم بالقلم، علّم الإنسان ما لم يعلم، والصلاة والسلام على معلم البشرية الخير، وعلى آله وصحبه أجمعين.. أما بعد:</p>
+                <br>
+                <p>عزيزي القارئ، في عالم يتسارع فيه التطور التكنولوجي بشكل غير مسبوق، أصبحت أدوات الذكاء الاصطناعي شريكاً أساسياً يفتح لأفكارنا وآفاقنا أبواباً لا حصر لها من الإبداع والتمكين. ومن هذا المنطلق، نبعت فكرة هذا الكتاب؛ ليكون دليلاً عملياً، شاملاً، ومبسطاً ينتقل بك خطوة بخطوة من البدايات الأولى حتى احتراف التعامل مع هذه الأدوات.</p>
+                <br>
+                <p>لقد اجتهدتُ وسعَ وسعي لكي أجمع لك في صفحات هذا الكتاب خلاصة ما توصلت إليه من معرفة، وخبرة، وتطبيقات عملية في استخدام وتطوير مهارات التعامل مع الذكاء الاصطناعي، حرصاً على صياغتها بأسلوب سلس ومباشر يناسب كل من يسعى للتعلم والارتقاء بمهاراته.</p>
+                <br>
+                <p>وإنني إذ أضع هذا العمل بين يديك، أقدمه <strong style="color: var(--accent-gold);">مجانًا لوجه الله تعالى</strong>، لا أبتغي به إلا نفعك، وتسهيل طريق العلم عليك، سائلاً المولى عز وجل أن يكتب له التوفيق والقبول، وأن يجعله نافعاً لكل من قرأه، وعلماً يُنتفع به، وأثراً طيباً يمتد نَفعه.</p>
+                <br>
+                <p>أتمنى لك رحلة ممتعة وملهمة بين فصول هذا الكتاب، وأن يكون خطوتك الأولى نحو مستقبل أكثر إبداعاً وإنتاجية.</p>
+                <br>
+                <div style="text-align: left;">
+                    <p style="color: var(--accent-gold); font-weight: 900; font-size: 1.1rem;">مُؤَلِّف الكِتَاب:</p>
+                    <p style="color: var(--text-main); font-weight: 700; font-size: 1.3rem; margin-top: 5px;">محمود مبارك سيد</p>
+                    <p style="color: var(--accent-cyan); font-weight: 700;">(MASTER AI)</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- الفصل الأول -->
+        <section id="chap-1" class="book-section">
+            <h2 class="section-header">📘 الفصل الأول: أساسيات الذكاء الاصطناعي</h2>
+
+            <div id="lesson-1" class="lesson-card">
+                <span class="lesson-number">الدرس الأول</span>
+                <h3 class="lesson-title">التأسيس الشامل – ما هو الذكاء الاصطناعي؟</h3>
+                <p>عندما نسمع مصطلح الذكاء الاصطناعي (Artificial Intelligence - AI)، يتخيل البعض آلات حاسبة فائقة أو روبوتات متحركة. لكن المعنى الحقيقي والأعمق للذكاء الاصطناعي هو:</p>
+                <p><strong>"فرع من علوم الحاسوب يهدف إلى تصميم أنظمة وبرامج قادرة على محاكاة القدرات الذهنية البشرية، مثل: التعلم، الاستنتاج، التخطيط، التفكير النظري، وحل المشكلات غير المبرمجة سابقاً."</strong></p>
+
+                <div class="info-box">
+                    <strong>الفرق بين البرمجة التقليدية والذكاء الاصطناعي:</strong><br><br>
+                    <strong>البرمجة التقليدية:</strong> يعتمد فيها المبرمج على كتابة قواعد وقوانين صارمة. المعادلة: البيانات + القواعد المكتوبة = النتائج.<br><br>
+                    <strong>الذكاء الاصطناعي:</strong> لا نلقنه القواعد، بل نغذيه ببيانات ضخمة ونتركه يستنبط القواعد بنفسه! المعادلة: البيانات + النتائج المتوقعة = استنباط القواعد.
+                </div>
+
+                <p><strong>كيف يفكر الذكاء الاصطناعي؟ (رحلة البيانات)</strong></p>
+                <ol>
+                    <li><strong>إدخال البيانات (Data Input):</strong> تزويد النظام بملايين النصوص والصور والتسجيلات.</li>
+                    <li><strong>الاستخراج والتعرف على الأنماط (Pattern Recognition):</strong> يبدأ النظام بتمييز الفروق الدقيقة.</li>
+                    <li><strong>التدريب والخطأ (Training & Error Correction):</strong> يختبر النظام نفسه مليارات المرات ويقوّم نفسه تلقائياً.</li>
+                    <li><strong>التنبؤ والتوليد (Inference & Generation):</strong> عند إعطائه معطى جديداً، يستطيع اتخاذ القرار أو إنتاج محتوى جديد.</li>
+                </ol>
+
+                <p><strong>أمثلة وتطبيقات واقعية من شتى المجالات:</strong></p>
+                <ul>
+                    <li><strong>🏥 في المجال الطبي:</strong> أنظمة AI تُغذى بآلاف الأشعة السينية لاكتشاف الأورام المبكرة بدقة تتفوق أحياناً على العين البشرية.</li>
+                    <li><strong>🚗 في النقل:</strong> سيارات Tesla تقرأ الشارع عبر الكاميرات وتتخذ قرار الفرملة في أجزاء من الثانية.</li>
+                    <li><strong>💰 في التجارة:</strong> كشف عمليات الاحتيال البنكي بتحليل السلوك غير المعتاد.</li>
+                </ul>
+
+                <div class="table-wrap">
+                    <table>
+                        <tr><th>وجه المقارنة</th><th>الذكاء البشري</th><th>الذكاء الاصطناعي</th></tr>
+                        <tr><td>مصدر المعرفة</td><td>التجربة والحواس والوعي</td><td>البيانات والنصوص المسجلة</td></tr>
+                        <tr><td>السرعة</td><td>بطيئة ومعرضة للإجهاد</td><td>مليارات البيانات في الثانية</td></tr>
+                        <tr><td>الإبداع</td><td>إبداع أصيل مشفوع بالعاطفة</td><td>محاكاة وتجميع أنماط سابقة</td></tr>
+                        <tr><td>المشاعر</td><td>يمتلك ضميراً ووعياً</td><td>لا يمتلك أي مشاعر أو وعي</td></tr>
+                    </table>
+                </div>
+
+                <div class="exercise-box">
+                    <strong>📝 ورقة عمل وتطبيق عملي (تمرين الدرس 1)</strong>
+                    <p>افتح أي أداة ذكاء اصطناعي واكتب له: <em>"بصفتك معلماً مبسطاً للعلوم، اشرح لي الفرق بين البرمجة التقليدية والذكاء الاصطناعي باستخدام تشبيه من عالم المطبخ والطهي."</em></p>
+                </div>
+
+                <div class="wisdom-box">
+                    الذكاء الاصطناعي ليس سحراً، بل هو مرآة فائقة التطور للخبرة البشرية المتراكمة. قدرته على إفادتك تعتمد كلياً على قدرتك على توجيهه وطرح الأسئلة الصحيحة.
+                </div>
+            </div>
+
+            <div id="lesson-2" class="lesson-card">
+                <span class="lesson-number">الدرس الثاني</span>
+                <h3 class="lesson-title">تاريخ وتطور الذكاء الاصطناعي (من ألان تورينغ إلى عصر النماذج التوليدية)</h3>
+                <p>يعتقد الكثيرون أن الذكاء الاصطناعي بدأت قصته مع إطلاق ChatGPT في أواخر 2022. لكن الحقيقة أنه ثمرة رحلة علمية ممتدة لأكثر من 70 عاماً، مرت بفترات إنجازات مذهلة، وأوقات إحباط تُعرف بـ <strong>"شتاء الذكاء الاصطناعي" (AI Winters)</strong>.</p>
+
+                <p><strong>المحطات التاريخية الخمس الكبرى:</strong></p>
+
+                <p><strong>📍 المحطة الأولى (1950 - 1956): الشرارة والأب الروحي</strong></p>
+                <ul>
+                    <li><strong>اختبار تورينغ (1950):</strong> طرح العالم البريطاني ألان تورينغ سؤاله الخالد: "هل يمكن للآلات أن تفكر؟"</li>
+                    <li><strong>مؤتمر دارتموث (1956):</strong> شهد الولادة الرسمية لمصطلح "الذكاء الاصطناعي" على يد جون مكارثي.</li>
+                </ul>
+
+                <p><strong>📍 المحطة الثانية (1970 - 1980): الأنظمة الخبيرة وشتاء الـ AI</strong></p>
+                <ul>
+                    <li>تطوير "الأنظمة الخبيرة" (Expert Systems) بآلاف القواعد الشرطية.</li>
+                    <li>انقطعت التمويلات بسبب ضعف معالجات ذلك الوقت.</li>
+                </ul>
+
+                <p><strong>📍 المحطة الثالثة (1997): اللحظة التي هزت العالم</strong></p>
+                <ul>
+                    <li>كمبيوتر <strong>Deep Blue</strong> من IBM يهزم بطل العالم في الشطرنج غاري كاسباروف.</li>
+                </ul>
+
+                <p><strong>📍 المحطة الرابعة (2012 - 2017): ثورة التعلم العميق</strong></p>
+                <ul>
+                    <li><strong>2012 (AlexNet):</strong> طفرة في التعرف على الصور باستخدام الشبكات العصبية.</li>
+                    <li><strong>2016 (AlphaGo):</strong> نظام من Google DeepMind يهزم بطل العالم في لعبة "جو".</li>
+                    <li><strong>2017 (Transformer):</strong> ورقة بحثية "Attention Is All You Need" – النواة التي بُنيت عليها كل المحركات الحالية.</li>
+                </ul>
+
+                <p><strong>📍 المحطة الخامسة (2022 - حتى اليوم): عصر الذكاء التوليدي</strong></p>
+                <p>انتقل الـ AI من مرحلة "التحليل والتعرف" إلى مرحلة "التوليد والإبداع" (كتابة مقالات، إنشاء صور خيالية، تأليف موسيقى، وتوليد فيديوهات).</p>
+
+                <div class="info-box">
+                    <strong>لماذا انفجر الذكاء الاصطناعي الآن؟ (مثلث القوة):</strong><br><br>
+                    1. <strong>البيانات الضخمة (Big Data):</strong> توفر الإنترنت والشبكات الاجتماعية لملايين الكتب والمقالات.<br>
+                    2. <strong>القوة الحسابية (GPUs):</strong> معالجات NVIDIA فائقة السرعة.<br>
+                    3. <strong>خوارزميات المحاكاة (Transformers):</strong> تفهم السياق والعلاقات بين الكلمات.
+                </div>
+
+                <div class="exercise-box">
+                    <strong>📝 ورقة عمل وتطبيق عملي (تمرين الدرس 2)</strong>
+                    <p>اطلب من أداة الذكاء الاصطناعي: <em>"اكتب لي مقارنة قصيرة وممتعة بين قدرات برامج الحاسوب في عام 1990 وقدرات نماذج الذكاء الاصطناعي التوليدي اليوم في عام 2026، واجعل المقارنة متمحورة حول تحضير وجبة طعام في مطعم."</em></p>
+                </div>
+
+                <div class="wisdom-box">
+                    الذكاء الاصطناعي لم ينشأ ليحل محل الإنسان، بل نَشَأ نتيجة سعي الإنسان الدائم لتطوير أداة تضاعف من قدرته العقلية، كما ضاعفت الآلات المصنعية قدرته البدنية في الثورة الصناعية.
+                </div>
+            </div>
+
+            <div id="lesson-3" class="lesson-card">
+                <span class="lesson-number">الدرس الثالث</span>
+                <h3 class="lesson-title">التصنيف الشامل – أنواع الذكاء الاصطناعي</h3>
+                <p>عندما يتحدث الخبراء عن الذكاء الاصطناعي، يتم تصنيفه عادة بناءً على زاويتين أساسيتين: <strong>التصنيف حسب القدرة</strong> و<strong>التصنيف حسب الوظيفة</strong>.</p>
+
+                <p><strong>أولاً: التصنيف حسب القدرة والكفاءة</strong></p>
+
+                <p><strong>1. الذكاء الاصطناعي الضيق (ANI):</strong></p>
+                <p>هو النوع الوحيد الموجود والمُطبَّق بالفعل اليوم! متخصص ومحترف جداً في مهمة واحدة فقط، ولكنه يجهل كل شيء خارجها.</p>
+                <ul>
+                    <li>برنامج Deep Blue يهزم بطل الشطرنج لكنه لا يستطيع كتابة مقال.</li>
+                    <li>نظام التعرف على الوجوه لا يستطيع ترجمة جملة.</li>
+                    <li>Midjourney تُنتج صوراً مذهلة لكنها لا تحسب معادلات.</li>
+                </ul>
+
+                <p><strong>2. الذكاء الاصطناعي العام (AGI):</strong></p>
+                <p>الهدف الأسمى لشركات التقنية الكبرى. آلة تمتلك ذكاءً يساوي قدرة الإنسان البالغ في كافة المجالات. <strong>الحالة الحالية: قيد الأبحاث.</strong></p>
+
+                <p><strong>3. الذكاء الاصطناعي الفائق (ASI):</strong></p>
+                <p>مرحلة مستقبلية فرضية يتفوق فيها الذكاء الاصطناعي على مجموع الذكاء البشري كله. <strong>الحالة الحالية: نظرية علمية.</strong></p>
+
+                <div class="table-wrap">
+                    <table>
+                        <tr><th>النوع</th><th>الحالة</th><th>القدرة</th></tr>
+                        <tr><td>الذكاء الضيق (ANI)</td><td>موجود حالياً</td><td>متفوق في مهمة واحدة محددة</td></tr>
+                        <tr><td>الذكاء العام (AGI)</td><td>قيد التطوير</td><td>قدرة عقلية شاملة تعادل إنساناً بالغاً</td></tr>
+                        <tr><td>الذكاء الفائق (ASI)</td><td>نظري / مستقبلي</td><td>يتفوق على الذكاء البشري الجمعي</td></tr>
+                    </table>
+                </div>
+
+                <p><strong>ثانياً: التصنيف حسب الوظيفة والتفاعل</strong></p>
+                <div class="table-wrap">
+                    <table>
+                        <tr><th>النوع</th><th>طريقة العمل</th><th>مثال</th></tr>
+                        <tr><td>التفاعلي</td><td>لا يمتلك ذاكرة، يتفاعل مع اللحظة الحالية فقط</td><td>Deep Blue القديم</td></tr>
+                        <tr><td>الذاكرة المحدودة</td><td>يتذكر البيانات القريبة ويتخذ قرارات بناءً عليها</td><td>السيارات ذاتية القيادة</td></tr>
+                        <tr><td>نظرية العقل</td><td>قدرة مستقبلية على فهم المشاعر البشرية</td><td>روبوتات مساعدة (قيد البحث)</td></tr>
+                        <tr><td>الوعي الذاتي</td><td>فرضية: آلة واعية بوجودها</td><td>لم تتحقق</td></tr>
+                    </table>
+                </div>
+
+                <div class="info-box">
+                    <strong>الفرق بين الذكاء التحليلي والتوليدي:</strong><br><br>
+                    <strong>التحليلي:</strong> يصنف ويميز ويتنبأ (هل هذا بريد زائف؟ هل هذه الأشعة بها ورم؟)<br>
+                    <strong>التوليدي:</strong> ينشئ محتوى جديداً تماماً (مقالات، صور، أكواد، فيديوهات)
+                </div>
+
+                <div class="exercise-box">
+                    <strong>📝 ورقة عمل وتطبيق عملي (تمرين الدرس 3)</strong>
+                    <p>اطلب من الذكاء الاصطناعي: <em>"صنف لي كل أداة منها: هل هي ذكاء ضيق (ANI) أم عام (AGI)؟ وهل هي ذكاء تحليلي أم توليدي؟ [بصمة الوجه]، [Google Translate]، و[ChatGPT]."</em></p>
+                </div>
+
+                <div class="wisdom-box">
+                    الخوف من الذكاء الاصطناعي يكمن في عدم فهم حدوده. عندما تدرك أنه ذكاء ضيق ومصمم لمهمة معينة، ستتوقف عن الخوف منه، وتبدأ في تسخيره ليصبح قوتك الضاربة في عملك.
+                </div>
+            </div>
+
+            <div id="lesson-4" class="lesson-card">
+                <span class="lesson-number">الدرس الرابع</span>
+                <h3 class="lesson-title">كيف يعمل النموذج اللغوي الكبير (LLM)؟</h3>
+                <p>عندما تتعامل مع أدوات مثل ChatGPT أو Gemini أو Claude، أنت في الحقيقة تتحدث مع ما يُعرف بـ <strong>النموذج اللغوي الكبير (Large Language Model - LLM)</strong>.</p>
+
+                <p><strong>اللغوي (Language):</strong> متخصص في معالجة وفهم وتوليد اللغات البشرية.<br>
+                <strong>الكبير (Large):</strong> يتم تدريبه على مليارات النصوص ويحتوي على مليارات "المعاملات" (Parameters).</p>
+
+                <p><strong>كيف يرى الكمبيوتر الكلمات؟ (السر الأول: المحاكاة الأرقام)</strong></p>
+                <p>الكمبيوتر لا يفهم معنى كلمة "تفاحة" كما نفهمها؛ فهو لا يعرف إلا الأرقام (0 و 1). يقوم النموذج بتحويل الكلمات إلى أرقام ومتجهات رياضية تُسمى <strong>(Embeddings)</strong>:</p>
+                <pre><code>[ ملك ] - [ رجل ] + [ امرأة ] = [ ملكة ]</code></pre>
+
+                <p><strong>كيف يُنتج الـ LLM الإجابة؟ (السر الثاني: التنبؤ بالكلمة التالية)</strong></p>
+                <p>أكبر خدعة مذهلة: النماذج اللغوية في أساسها <strong>"آلة فائقة الذكاء للتنبؤ بالكلمة التالية"</strong>! عندما تسأل النموذج سؤالاً، هو يحسب الاحتمالات الرياضية للكلمة الأكثر منطقية التي يجب أن تأتي بعد سؤالك، كلمة بعد كلمة.</p>
+
+                <div class="info-box">
+                    <strong>مثال توضيحي:</strong><br>
+                    لو كتبت: "سقطت قطرة المطر من..."<br>
+                    • "السماء": احتمال 85% ✅<br>
+                    • "السحاب": احتمال 12%<br>
+                    • "الطاولة": احتمال 0.1% ❌
+                </div>
+
+                <p><strong>تقنية التباين والاهتمام (Transformer & Self-Attention)</strong></p>
+                <p>قبل 2017، كانت الذكاءات الاصطناعية تقرأ الجملة كلمة كلمة بالترتيب. مع ظهور معمارية الـ <strong>Transformer</strong>، أصبح الذكاء الاصطناعي قادراً على قراءة الجملة كلها دفعة واحدة والتركيز على الكلمات المفتاحية عبر خاصية <strong>"الاهتمام الذاتي" (Self-Attention)</strong>.</p>
+
+                <p><strong>مراحل صناعة النموذج اللغوي:</strong></p>
+                <ol>
+                    <li><strong>التدريب الأولي (Pre-training):</strong> قراءة مليارات النصوص من الإنترنت.</li>
+                    <li><strong>الضبط الدقيق (Fine-Tuning):</strong> تعليم النموذج كيف يجيب بأسلوب مفيد ومؤدب.</li>
+                    <li><strong>التعلم بالتعزيز (RLHF):</strong> بشر حقيقيون يقيّمون إجابات النموذج ويختارون الأفضل.</li>
+                </ol>
+
+                <div class="exercise-box">
+                    <strong>📝 ورقة عمل وتطبيق عملي (تمرين الدرس 4)</strong>
+                    <p>اكتب للنموذج: <em>"اكمل الجملة التالية بكلمة واحدة فقط: 'بعد يوم عمل شاق وطويل في المطبخ، قرر الشيف أن...' واشرح لماذا اخترتها."</em></p>
+                </div>
+
+                <div class="wisdom-box">
+                    النماذج اللغوية الكبيرة لا تفكر بضمير أو مشاعر، بل هي خبير إحصائي خارق في فهم العلاقات بين الكلمات. كلما أطعمتها سياقاً واضحاً، كلما كانت توقعاتها دقيقة ومبهرة.
+                </div>
+            </div>
+
+            <div id="lesson-5" class="lesson-card">
+                <span class="lesson-number">الدرس الخامس</span>
+                <h3 class="lesson-title">وحدات البناء والذاكرة – الـ Tokens ونافذة السياق (Context Window)</h3>
+                <p>عند التعامل مع النماذج اللغوية، كثيراً ما نسمع: "هذا النموذج يدعم 128k Tokens". فهم هذه المصطلحات هو السر العملي الذي يجعلك تعرف لماذا ينسى الذكاء الاصطناعي أجزاءً من المحادثات الطويلة.</p>
+
+                <p><strong>ما هي الـ Token؟</strong></p>
+                <p>هي الوحدة الأساسية التي يقيس ويقطع بها الذكاء الاصطناعي النصوص. لا يقرأ النص كـ "كلمات كاملة" ولا كـ "حروف منفردة"، بل يقطعه إلى أجزاء صغيرة.</p>
+
+                <div class="info-box">
+                    <strong>كيف يتم حساب الـ Tokens:</strong><br><br>
+                    <strong>الإنجليزية:</strong> كل كلمة شائعة ≈ 1 Token (أو كل 3 كلمات = 4 Tokens)<br>
+                    <strong>العربية:</strong> الكلمة الواحدة قد تتكون من أكثر من Token بسبب السوابق واللواحق<br><br>
+                    📌 كل 100 كلمة إنجليزية ≈ 130 Tokens<br>
+                    📌 كل 100 كلمة عربية ≈ 200-250 Tokens
+                </div>
+
+                <p><strong>ما هي نافذة السياق (Context Window)؟</strong></p>
+                <p>هي سعة الذاكرة قصيرة المدى للنموذج خلال المحادثة الواحدة. تخيلها كـ <strong>"طاولة عمل"</strong>؛ كلما كانت أكبر، كلما استطاع النموذج وضع صفحات أكثر عليها.</p>
+
+                <div class="warning-box">
+                    <strong>⚠️ ماذا يحدث عندما تمتليء نافذة السياق؟</strong><br>
+                    • يبدأ النموذج في إهمال الرسائل الأولى (نظام First-In, First-Out)<br>
+                    • قد ينسى الشروط التي حددتها في بداية الشات<br>
+                    • قد يبدأ في التكرار أو إعطاء إجابات غير دقيقة
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <tr><th>النموذج</th><th>سعة نافذة السياق</th><th>ما تعادله تقريباً</th></tr>
+                        <tr><td>GPT-3.5</td><td>4,000 Tokens</td><td>~ 8 صفحات</td></tr>
+                        <tr><td>GPT-4</td><td>32,000 Tokens</td><td>~ 60 صفحة</td></tr>
+                        <tr><td>Claude 3 / GPT-4o</td><td>200,000 Tokens</td><td>~ 400 صفحة (كتاب كامل!)</td></tr>
+                        <tr><td>Gemini 1.5 Pro</td><td>1,000,000 - 2,000,000 Tokens</td><td>~ 3,000 صفحة</td></tr>
+                    </table>
+                </div>
+
+                <div class="success-box">
+                    <strong>💡 نصائح ذهبية:</strong><br>
+                    • افتتح جلسة جديدة (New Chat) للمواضيع الجديدة<br>
+                    • لخص المحادثات الطويلة وافتح شات جديد بالملخص<br>
+                    • اكتب بوضوح واختصار لتوفير مساحة الـ Tokens
+                </div>
+
+                <div class="exercise-box">
+                    <strong>📝 ورقة عمل وتطبيق عملي (تمرين الدرس 5)</strong>
+                    <p>اطلب من النموذج: <em>"اشرح لي كيف تقوم بتقطيع الجملة التالية إلى Tokens: 'الذكاء الاصطناعي يفتح آفاقاً جديدة للمستقبل'."</em></p>
+                </div>
+
+                <div class="wisdom-box">
+                    الـ Token هي الحرف الذي يقرأ به الذكاء الاصطناعي، ونافذة السياق هي سعة عقله في اللحظة الحالية. إدارتك الذكية لذاكرة المحادثة هي ما يفرق بين إجابة سطحية وتائهة وإجابة دقيقة وعميقة.
+                </div>
+            </div>
+
+            <div id="lesson-6" class="lesson-card">
+                <span class="lesson-number">الدرس السادس</span>
+                <h3 class="lesson-title">القاعدة الذهبية – جودة الإجابة = جودة السؤال</h3>
+                <p>كثير ممن جربوا أدوات الذكاء الاصطناعي خرجوا بانطباعين متناقضين: فريق يقول "مذهلة!" وفريق يقول "سطحية ومكررة!" <strong>ما الفارق؟</strong> طريقة صياغة السؤال أو التوجيه (Prompt).</p>
+
+                <div class="info-box">
+                    <strong>قاعدة GIGO:</strong> Garbage In, Garbage Out<br>
+                    "إذا أدخلت مدخلات مبهمة وصفراء، ستستقبل مخرجات سطحية وضئيلة"
+                </div>
+
+                <p><strong>أكثر 3 أخطاء شائعة:</strong></p>
+                <ol>
+                    <li><strong>العمومية الشديدة:</strong> "اكتب لي مقالاً عن التسويق" → نتيجة مكررة تنفع لأي شخص.</li>
+                    <li><strong>غياب السياق:</strong> "كيف أزيد مبيعات متجري؟" → النموذج لا يعرف ماذا تبيع أو من جمهورك.</li>
+                    <li><strong>غياب القيود والتنسيق:</strong> لم تحدد شكل الإجابة (نقاط؟ جدول؟ خطوات مرقمة؟)</li>
+                </ol>
+
+                <p><strong>العناصر الأربعة للأمر الفعال:</strong></p>
+                <div class="table-wrap">
+                    <table>
+                        <tr><th>العنصر</th><th>الوظيفة</th><th>مثال</th></tr>
+                        <tr><td>الدور (Role)</td><td>من هو الذكاء الاصطناعي الآن؟</td><td>"أنت خبير تسويق إلكتروني..."</td></tr>
+                        <tr><td>السياق (Context)</td><td>ما هي خلفية المشكلة؟</td><td>"أنا أطلق متجراً جديداً..."</td></tr>
+                        <tr><td>المهمة (Task)</td><td>ماذا تريد بالضبط؟</td><td>"اكتب لي 5 أفكار لإعلانات..."</td></tr>
+                        <tr><td>القيود (Format)</td><td>كيف تريد شكل الإجابة؟</td><td>"ضع النتائج في جدول من عمودين..."</td></tr>
+                    </table>
+                </div>
+
+                <div class="exercise-box">
+                    <strong>📝 ورقة عمل وتطبيق عملي (تمرين الدرس 6)</strong>
+                    <p><strong>الأمر السطحي:</strong> "اكتب لي وصفة لعمل العشاء."<br><br>
+                    <strong>الأمر الاحترافي:</strong> "أنت شيف محترف متخصص في الوجبات السريعة والصحية. لدي في الثلاجة: بيض، طماطم، جبن، وخبز. اقترح وصفة مبتكرة في 10 دقائق فقط، واكتب الخطوات في نقاط مرقمة مع نصيحة سرية لرفع جودة الطعم."<br><br>
+                    قارن بنفسك بين الإجابتين!</p>
+                </div>
+
+                <div class="wisdom-box">
+                    الذكاء الاصطناعي مرآة لعقلك وطريقة تفكيرك. إذا سألته بوضوح وعمق سيبهرك بعمقه، وإذا سألته بسطحية سيعطيك ما سألته فقط. تعلم كيف تسأل، لتملك مفاتيح المستقبل.
+                </div>
+            </div>
+        </section>
+
+        <!-- الفصل الثاني -->
+        <section id="chap-2" class="book-section">
+            <h2 class="section-header">📗 الفصل الثاني: الدليل الشامل لـ ChatGPT للمبتدئين</h2>
+
+            <div id="lesson-7" class="lesson-card">
+                <span class="lesson-number">الدرس السابع</span>
+                <h3 class="lesson-title">البداية الصحيحة – إنشاء الحساب والتعرف على الواجهة</h3>
+                <p>رغم ظهور المنافسين الأقوياء (Claude وGemini وDeepSeek)، يظل <strong>ChatGPT</strong> المعيار الذهبي الذي بُنيت عليه ثورة الذكاء الاصطناعي التوليدي. إتقانك لـ ChatGPT يعطيك القاعدة الأساسية للتعامل مع أي أداة ذكاء اصطناعي أخرى.</p>
+
+                <p><strong>خطوات إنشاء الحساب:</strong></p>
+                <ol>
+                    <li>ادخل على الموقع الرسمي: <code>chatgpt.com</code> أو حمل التطبيق الرسمي.</li>
+                    <li>اضغط على <strong>Sign Up</strong> ويُفضل استخدام "Continue with Google".</li>
+                    <li>أكمل البيانات الأساسية (الاسم وتاريخ الميلاد).</li>
+                </ol>
+
+                <div class="warning-box">
+                    <strong>⚠️ تنبيه أمان:</strong> لا تقم أبداً بشراء حسابات جاهزة أو استخدام مواقع غير رسمية. الموقع الرسمي يوفر النسخة المجانية لجميع المستخدمين.
+                </div>
+
+                <p><strong>التشريح الكامل للواجهة:</strong></p>
+                <ul>
+                    <li><strong>الشريط الجانبي (Sidebar):</strong> يحتوي على New Chat، سجل المحادثات، وExplore GPTs.</li>
+                    <li><strong>صندوق الإدخال:</strong> المكان الذي تكتب فيه أوامرك، مع أيقونة المرفقات 📎 لرفع ملفات.</li>
+                    <li><strong>وضع الصوت (Voice Mode 🎙️):</strong> التحدث بالصوت المباشر كأنك في مكالمة هاتفية.</li>
+                </ul>
+
+                <div class="table-wrap">
+                    <table>
+                        <tr><th>وجه المقارنة</th><th>النسخة المجانية</th><th>ChatGPT Plus</th></tr>
+                        <tr><td>النموذج</td><td>GPT-4o mini</td><td>GPT-4o و GPT-4 / o1</td></tr>
+                        <tr><td>توليد الصور</td><td>محدود جداً</td><td>DALL-E 3 متكامل</td></tr>
+                        <tr><td>تحليل الملفات</td><td>متاح بحدود</td><td>موسع وأحجام ضخمة</td></tr>
+                        <tr><td>البحث الحي</td><td>متاح بحدود</td><td>بحث مباشر وسريع</td></tr>
+                    </table>
+                </div>
+
+                <div class="info-box">
+                    <strong>💡 حكم للشارع المجاني:</strong> النسخة المجانية حالياً أكثر من كافية لـ 90% من المستخدمين ولإتمام كافة دروس هذا الكتاب بنجاح.
+                </div>
+
+                <div class="exercise-box">
+                    <strong>📝 ورقة عمل وتطبيق عملي (تمرين الدرس 7)</strong>
+                    <p>افتح ChatGPT واكتب: <em>"مرحباً! أنا أقرأ كتاباً عن الذكاء الاصطناعي، وهذه أول تجربة لي معك. اكتب لي رسالة ترحيبية من ثلاث جمل تُظهر قدرتك على فهم اللغة العربية."</em></p>
+                </div>
+            </div>
+
+            <div id="lesson-8" class="lesson-card">
+                <span class="lesson-number">الدرس الثامن</span>
+                <h3 class="lesson-title">كتابة أول Prompt احترافي على ChatGPT</h3>
+                <p>يحسب معظم المستخدمين الجدد أن ChatGPT هو مجرد محرك بحث متطور. لكن الفرق الجوهري: <strong>محرك البحث</strong> يبحث في صفحات موجودة، بينما <strong>النموذج التوليدي</strong> ينشئ محتوى جديداً مخصصاً لك.</p>
+
+                <p><strong>المعادلة الرباعية لبناء الـ Prompt الذهبي (C-R-E-A-T):</strong></p>
+                <div class="table-wrap">
+                    <table>
+                        <tr><th>الركن</th><th>الوظيفة</th><th>مثال</th></tr>
+                        <tr><td>الدور (Role)</td><td>تقمص الشخصية</td><td>"أنت خبير تسويق..."</td></tr>
+                        <tr><td>السياق (Context)</td><td>إعطاء الخلفية</td><td>"جمهوري من الأشخاص المزدحمين..."</td></tr>
+                        <tr><td>المهمة (Task)</td><td>الفعل المطلوب</td><td>"اكتب منشوراً مشوقاً..."</td></tr>
+                        <tr><td>القيود (Constraints)</td><td>الشروط والشكل</td><td>"جملة خطافية، نقاط قصيرة، سؤال للتفاعل"</td></tr>
+                    </table>
+                </div>
+
+                <div class="info-box">
+                    <strong>❌ الأمر العادي:</strong> "اكتب لي منشوراً لصفحتي عن أهمية تناول الأكل الصحي."<br><br>
+                    <strong>✅ الأمر الاحترافي:</strong> "أنت خبير في كتابة المحتوى التسويقي للصحة والطهي. جمهوري من الأشخاص المزدحمين بالعمل. اكتب منشوراً مشوقاً يشرح كيف يمكن تحضير وجبات صحية وسريعة في البيت. اجعله يبدأ بجملة خطافية، مقسم في نقاط قصيرة، واختم بسؤال للتفاعل مع إيموجي مناسبة."
+                </div>
+
+                <p><strong>التقنيات السرية لتحسين الاستجابة:</strong></p>
+                <ul>
+                    <li><strong>تقنية "اسألني أولاً":</strong> أضف "قبل أن تبدأ، اسألني 3 أسئلة تحتاج لمعرفتها لتكون إجابتك دقيقة 100%."</li>
+                    <li><strong>تحديد نبرة الصوت:</strong> "اجعل الأسلوب تحفيزياً ومرحاً" أو "أكاديمياً ورسمياً".</li>
+                    <li><strong>التغذية بالأمثلة (Few-Shot):</strong> انسخ فقرة من كتاباتك وقل "اكتب بنفس أسلوب هذه الفقرة".</li>
+                </ul>
+
+                <div class="exercise-box">
+                    <strong>📝 ورقة عمل وتطبيق عملي (تمرين الدرس 8)</strong>
+                    <p>صيغ أمراً احترافياً لمهمة تحتاجها في حياتك باستخدام العناصر الأربعة: الدور + السياق + المهمة + التنسيق. شاهد النتيجة وقارنها بأي سؤال عادي كنت تطرحه!</p>
+                </div>
+            </div>
+
+            <div id="lesson-9" class="lesson-card">
+                <span class="lesson-number">الدرس التاسع</span>
+                <h3 class="lesson-title">توليد المحتوى النصي واحتراف الصياغة والتعديل</h3>
+                <p>توليد النصوص هو أكثر مهمة يُستخدم فيها ChatGPT حول العالم. الفارق بين المبتدئ والمحترف: ليس في جعله يكتب فقط، بل في <strong>كيفية التوجيه للوصول إلى نص يناسب الهوية المطلوبة</strong>.</p>
+
+                <p><strong>أساليب التوجيه لأنواع المحتوى المختلفة:</strong></p>
+
+                <p><strong>1. المحتوى التسويقي (Copywriting):</strong></p>
+                <p>استخدم صيغ التسويق الشهيرة مثل <strong>AIDA</strong> (انتباه، اهتمام، رغبة، اتخاذ إجراء):</p>
+                <pre><code>"أنت كاتب إعلانات محترف. اكتب نصاً إعلانياً لمنصة تعليمية باستخدام صيغة AIDA: اجذب الانتباه، أثر الاهتمام، خلق الرغبة، واختم بطلب اتخاذ إجراء واضح."</code></pre>
+
+                <p><strong>2. الرسائل والبريد الإلكتروني:</strong></p>
+                <pre><code>"اكتب لي رسالة بريد إلكتروني رسمية لمديري أعتذر فيها عن عدم حضور اجتماع الغد بسبب ظرف طارئ، واقترح تقديم التقرير عبر البريد بدلاً من الحضور."</code></pre>
+
+                <p><strong>3. التلخيص وإعادة الصياغة:</strong></p>
+                <pre><code>"أعد صياغة النص التالي بلغة عربية فصحى بسيطة وواضحة، مع حظر الكلمات المعقدة، واجعل الأسلوب مشوقاً: [ضع النص هنا]"</code></pre>
+
+                <p><strong>تقنيات "التعديل والتحسين التدريجي" (Iterative Editing):</strong></p>
+                <ul>
+                    <li><strong>تغيير النبرة:</strong> "اجعل النص أكثر حماساً" أو "حول الأسلوب من رسم جاف إلى ودي وقريب من القارئ."</li>
+                    <li><strong>تعديل الطول:</strong> "اختصر هذا المقال في 3 نقاط رئيسية فقط." أو "وسّع الشرح في الفكرة الثانية."</li>
+                    <li><strong>التشكيل والضبط:</strong> "اضبط النص بالتشكيل الكامل." أو "صحح الأخطاء الإملائية مع الحفاظ على الصياغة."</li>
+                </ul>
+
+                <div class="info-box">
+                    <strong>تجنب "بصمة الذكاء الاصطناعي":</strong><br>
+                    غالباً ما تكرر أجهزة AI عبارات نمطية مثل "في عالمنا المعاصر" و"علاوة على ذلك". اطلب منه تجنبها: <em>"تجنب العبارات النمطية المكررة في الذكاء الاصطناعي."</em>
+                </div>
+
+                <div class="exercise-box">
+                    <strong>📝 ورقة عمل وتطبيق عملي (تمرين الدرس 9)</strong>
+                    <p>اطلب كتابة منشور عن "أهمية القراءة اليومية"، ثم أرسل أمر تعديلي: <em>"أعد صياغة نفس المنشور ليكون مخصصاً للأطفال في سن 10 سنوات، بأسلوب قصصي مشوق، واختمه بسؤال ممتع."</em></p>
+                </div>
+            </div>
+
+            <div id="lesson-10" class="lesson-card">
+                <span class="lesson-number">الدرس العاشر</span>
+                <h3 class="lesson-title">تلخيص المستندات وتحليل النصوص الطويلة</h3>
+                <p>في عصر الانفجار المعرفي، أصبحت قراءة التقريرات المطولة أمراً يستهلك وقتاً طائلاً. هنا تبرز قوة ChatGPT كـ <strong>"محلل وقارئ سريع"</strong> قادر على قراءة أعتى الكتب في ثوانٍ.</p>
+
+                <p><strong>طرق إدخال النصوص:</strong></p>
+                <ul>
+                    <li><strong>رفع الملفات المباشر (📎):</strong> PDF, Word, Excel, TXT.</li>
+                    <li><strong>النسخ واللصق المباشر:</strong> لنصوص المقالات والكتب.</li>
+                </ul>
+
+                <p><strong>أنواع التلخيص واستراتيجيات التوجيه:</strong></p>
+
+                <p><strong>1. التلخيص التنفيذي (Executive Summary):</strong></p>
+                <pre><code>"اقرأ الملف المرفق، وأعطني تلخيصاً تنفيذياً في صفحة واحدة يتضمن: 1. المشكلة الرئيسية، 2. الأرقام والنتائج الأهم، 3. التوصيات النهائية."</code></pre>
+
+                <p><strong>2. التلخيص الهيكلي (Bullet-Points):</strong></p>
+                <pre><code>"اقرأ المقال التالي، ولخص كل فصل في 3 أفكار رئيسية على شكل نقاط مرقمة بأسلوب مبسط."</code></pre>
+
+                <p><strong>3. استخراج الأسئلة والإجابات (Q&A):</strong></p>
+                <pre><code>"بناءً على المستند المرفق، استخرج أهم 10 أسئلة متوقعة مع إجاباتها النموذجية والقصيرة."</code></pre>
+
+                <div class="warning-box">
+                    <strong>⚠️ تحذير هام – ظاهرة "الهلوسة" (Hallucination):</strong><br>
+                    إذا سألت النموذج عن تفصيلة غير موجودة في الملف، قد يبتكر معلومة من عنده! أضف هذا الشرط دائماً:<br><br>
+                    <em>"قم بالرد بناءً على المحتوى الموجود داخل هذا الملف فقط. إذا لم تجد الإجابة، قل 'المعلومة غير مذكورة في المستند' ولا تقم بابتكار معلومات من خارج النص."</em>
+                </div>
+
+                <div class="exercise-box">
+                    <strong>📝 ورقة عمل وتطبيق عملي (تمرين الدرس 10)</strong>
+                    <p>ارفع أي ملف PDF واطلب: <em>"اصنع لي جدولاً من عمودين: العمود الأول (الفكرة الرئيسية)، والعمود الثاني (التطبيق العملي أو الشاهد عليها من النص)."</em></p>
+                </div>
+            </div>
+
+            <div id="lesson-11" class="lesson-card">
+                <span class="lesson-number">الدرس الحادي عشر</span>
+                <h3 class="lesson-title">الترجمة الذكية الاحترافية وحل مشكلات اللغة</h3>
+                <p>عانينا لسنوات من أدوات الترجمة التقليدية التي تعتمد على <strong>الترجمة الحرفية (Word-for-Word)</strong>، فتنتج جملاً ركيكة. الذكاء الاصطناعي لا يترجم "كلمات"، بل يترجم <strong>"المعنى والنوايا والثقافة"</strong>.</p>
+
+                <p><strong>أساليب التوجيه للترجمة الاحترافية:</strong></p>
+                <ul>
+                    <li>حدد <strong>نوع النص</strong> (أكاديمي، أدبي، تسويقي، تقني).</li>
+                    <li>حدد <strong>الجمهور المستهدف</strong> (عامة الناس، أطفال، متخصصين).</li>
+                    <li>حدد <strong>أسلوب الصياغة</strong> (فصحى معاصرة، ترجمة بتصرف، دقيقة حرفية).</li>
+                </ul>
+
+                <div class="info-box">
+                    <strong>مثال مذهل على فهم السياق:</strong><br><br>
+                    <strong>العبارة:</strong> "It's piece of cake, don't break a leg!"<br>
+                    <strong>الترجمة الحرفية:</strong> "إنها قطعة كعك، لا تكسر ساقاً!" ❌<br>
+                    <strong>الترجمة الذكية:</strong> "الأمر في غاية السهولة، أتمنى لك التوفيق!" ✅<br><br>
+                    ChatGPT فهم أن "piece of cake" = سهلاً، و"break a leg" = تمني بالتوفيق!
+                </div>
+
+                <p><strong>تطبيقات متقدمة في معالجة اللغات:</strong></p>
+                <ul>
+                    <li><strong>الترجمة التسويقية (Transcreation):</strong> تكييف الإعلان ليناسب المشتري العربي بدلاً من الترجمة الحرفية.</li>
+                    <li><strong>تحسين القواعد (Proofreading):</strong> تصحيح الأخطاء النحوية مع جدول يوضح [الكلمة الخاطئة]، [التصحيح]، [سبب التعديل].</li>
+                    <li><strong>شرح الفروق اللغوية:</strong> "ما الفرق بين Sympathy و Empathy؟ أعطِ مثالاً لكل منهما بالعربية."</li>
+                </ul>
+
+                <div class="exercise-box">
+                    <strong>📝 ورقة عمل وتطبيق عملي (تمرين الدرس 11)</strong>
+                    <p>انسخ أي مثل إنجليزي يحتوي على تشبيهات مجازية واطلب: <em>"أنت مترجم أدبي متخصص. ترجم إلى العربية بأسلوب أدبي بليغ، ووضح المعنى المجازي: [ضع الجملة هنا]."</em></p>
+                </div>
+            </div>
+
+            <div id="lesson-12" class="lesson-card">
+                <span class="lesson-number">الدرس الثاني عشر</span>
+                <h3 class="lesson-title">البرمجة والتحليل الرقمي للمبتدئين</h3>
+                <p>ارتبطت البرمجة بشاشات سوداء معقدة. لكن ظهور النماذج اللغوية غيّر هذه المعادلة. اليوم، ChatGPT بمثابة <strong>"مهندس برمجي شخصي"</strong> يعمل لحسابك.</p>
+
+                <p><strong>1. بناء الأكواد وتطوير المواقع (Code Generation):</strong></p>
+                <p>تكتب له ما تريد بالعربية، وهو يحوله إلى كود برمجي جاهز:</p>
+                <pre><code>"أنت مبرمج مواقع محترف. أريد كوداً بسيطاً بلغة HTML وCSS يضيف زر عائم للتواصل عبر الواتساب يظهر في أسفل الشاشة جهة اليمين، لونه أخضر وبأنيميشن ناعم عند مرور الماوس."</code></pre>
+
+                <p><strong>2. كشف الأخطاء وإصلاحها (Debugging):</strong></p>
+                <p>انسخ الكود أو نص الخطأ وأرسله:</p>
+                <pre><code>"لدي خطأ في هذا الكود. استخرج الخطأ وأصلحه، واشرح لي بلغة بسيطة ما الذي كان يمنعه من العمل: [ضع الكود هنا]"</code></pre>
+
+                <p><strong>3. تحليل البيانات والجداول الرقمية:</strong></p>
+                <p>ارفع ملف Excel أو CSV واطلب:</p>
+                <pre><code>"اقرأ هذا الجدول الرقمي للمبيعات، واستخرج: 1. الشهر الأكثر تحقيقاً للأرباح، 2. المتوسط الأسبوعي، 3. أسباب التراجع في الشهر الثالث، ثم اقترح 3 توصيات لتحسين النتيجة."</code></pre>
+
+                <div class="success-box">
+                    <strong>💡 القواعد الذهبية للتعامل مع البرمجة بالـ AI:</strong><br>
+                    • ابدأ صغيراً (جزئية بجزئية)<br>
+                    • اختبر الكود فوراً وأعد أي أخطاء للنموذج<br>
+                    • <strong>احمِ بياناتك:</strong> لا تدخل مفاتيح سرية أو كلمات مرور حقيقية
+                </div>
+
+                <div class="exercise-box">
+                    <strong>📝 ورقة عمل وتطبيق عملي (تمرين الدرس 12)</strong>
+                    <p>اطلب: <em>"أنا مبتدئ تماماً في البرمجة. اكتب لي كوداً بسيطاً بلغة HTML يصنع بطاقة شخصية (Business Card) تحتوي على اسمي، ومسماتي الوظيفي، ورابط لصفحتي، واجعل الألوان هادئة."</em></p>
+                </div>
+
+                <div class="wisdom-box">
+                    في الماضي كان لزاماً عليك تعلم لغة الآلة لكي تتحدث مع الكمبيوتر. اليوم، أصبح الذكاء الاصطناعي يتعلم لغتك البشرية لكي ينفذ لك ما تفكر فيه بضغط زر.
+                </div>
+            </div>
+        </section>
+
+        <!-- الفصل الثالث -->
+        <section id="chap-3" class="book-section">
+            <h2 class="section-header">📙 الفصل الثالث: هندسة الأوامر المتقدمة (Prompt Engineering)</h2>
+
+            <div id="lesson-13" class="lesson-card">
+                <span class="lesson-number">الدرس الثالث عشر</span>
+                <h3 class="lesson-title">التشريح الاحترافي – هيكل العناصر الخمسة لبناء الـ Prompt الذهبي</h3>
+                <p>تُعرف هندسة الأوامر بأنها <strong>"الفن والعلوم في صياغة المدخلات لنماذج الذكاء الاصطناعي للحصول على أفضل المخرجات"</strong>. إتقان هذا الهيكل الخماسي هو ما يفصل بين النص الممتاز والنص الاستثنائي.</p>
+
+                <p><strong>التشريح الخماسي الكامل للأمر الذهبي:</strong></p>
+
+                <div class="table-wrap">
+                    <table>
+                        <tr><th>العنصر</th><th>الوظيفة</th><th>صيغة احترافية</th></tr>
+                        <tr>
+                            <td><strong>1. الدور (Role)</strong></td>
+                            <td>تحديد الشخصية والخبرة</td>
+                            <td>"أنت خبير محترف في [المجال] مع خبرة 10 سنوات..."</td>
+                        </tr>
+                        <tr>
+                            <td><strong>2. السياق (Context)</strong></td>
+                            <td>توفير الصورة الكاملة</td>
+                            <td>"أنا أعمل على مشروع [اسم] والجمهور المستهدف هم [تفاصيل]..."</td>
+                        </tr>
+                        <tr>
+                            <td><strong>3. الهدف (Task)</strong></td>
+                            <td>الفعل الصريح المطلوب</td>
+                            <td>"قم بتحليل البيانات المرفقة، ثم اصنع لي [المخرج المطلوب]..."</td>
+                        </tr>
+                        <tr>
+                            <td><strong>4. القيود (Constraints)</strong></td>
+                            <td>وضع حدود وحظر</td>
+                            <td>"تجنب العبارات النمطية، لا تتجاوز 300 كلمة..."</td>
+                        </tr>
+                        <tr>
+                            <td><strong>5. التنسيق والأمثلة (Examples)</strong></td>
+                            <td>تحديد الشكل الهندسي للمخرج</td>
+                            <td>"ضع النتيجة في جدول من 3 أعمدة، وتطابق مع المثال: [مثال]"</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="info-box">
+                    <strong>❌ الأمر التقليدي:</strong> "اكتب لي درساً عن التسويق بالمحتوى."<br><br>
+                    <strong>✅ الأمر الهندسي الخماسي:</strong><br>
+                    "[1. الدور]: أنت أستاذ جامعي وخبير في استراتيجيات التسويق الرقمي.<br>
+                    [2. السياق]: أعد محتوى لطلاب مبتدئين في التجارة الإلكترونية يواجهون صعوبة في جذب العملاء.<br>
+                    [3. الهدف]: اكتب درساً تعليمياً يشرح 'التسويق بالمحتوى' وكيفية زيادة المبيعات.<br>
+                    [4. القيود]: استخدم لغة عربية فصحى سلسة، 400 كلمة، تجنب المصطلحات الإنجليزية دون شرح.<br>
+                    [5. التنسيق]: قسم الدرس لمقدمة مشوقة، 3 خطوات عملية، وجدول ملخص."
+                </div>
+
+                <div class="exercise-box">
+                    <strong>📝 ورقة عمل وتطبيق عملي (تمرين الدرس 13)</strong>
+                    <p>اختر مهمة تريد إنجازها وقم بتطبيق هيكل العناصر الخمسة بالترتيب. قارن بين المخرج الصادر والمخرجات التي كنت تحصل عليها سابقاً!</p>
+                </div>
+
+                <div class="wisdom-box">
+                    الفرق بين المهندس والمستخدم العادي للذكاء الاصطناعي ليس في الأداة التي يستخدمانها، بل في المعمارية التي يبنيان بها أفكارهما قبل توجيهها للآلة.
+                </div>
+            </div>
+
+            <div id="lesson-14" class="lesson-card">
+                <span class="lesson-number">الدرس الرابع عشر</span>
+                <h3 class="lesson-title">تعيين الأدوار المتقدم (Role Prompting) وبناء الشخصيات</h3>
+                <p>عندما تطلب إجابة دون تحديد شخصية، يعطيك النموذج إجابة <strong>محايدة وعامة</strong>. لكن عندما تلبسه شخصية محددة (Persona)، تلزمه باستدعاء شبكة المصطلحات والخبرات والنبرة الخاصة بهذه الشخصية فقط.</p>
+
+                <p><strong>مستويات تعيين الأدوار (من البسيط إلى المتقدم):</strong></p>
+
+                <p><strong>المستوى 1: الدور الوظيفي البسيط</strong></p>
+                <pre><code>"أنت كاتب محتوى..." أو "أنت محاسب..."</code></pre>
+
+                <p><strong>المستوى 2: الدور المتخصص المحدود</strong></p>
+                <pre><code>"أنت شيف متخصص في المطبخ الإيطالي الكلاسيكي مع خبرة 15 عاماً في مطاعم نابولي..."</code></pre>
+
+                <p><strong>المستوى 3: الشخصية المزدوجة والنقدية</strong></p>
+                <pre><code>"أنت ناقد طعام صارم ومشهور بتمسكه بالأصالة..." أو "أنت مستثمر مخاطر لا يهتم إلا بالأرقام..."</code></pre>
+
+                <p><strong>المعادلة الشاملة لبناء شخصية خبيرة:</strong></p>
+                <div class="success-box">
+                    <strong>[ الهوية والخبرة ] + [ نبرة الصوت والأسلوب ] + [ التحيزات والقيم ] + [ ما تتجنبه الشخصية ]</strong>
+                </div>
+
+                <div class="info-box">
+                    <strong>مثال: شخصية "المستشار التعليمي"</strong><br><br>
+                    "أنت د. خالد، استشاري التوجيه الدراسي منذ 20 عاماً.<br>
+                    [أسلوبك]: أبوي حنون، دافئ، ومشجع جداً، تستخدم تشبيهات مبسطة.<br>
+                    [قيمك]: تركز على الصحة النفسية والراحة البدنية قبل عدد ساعات المذاكرة.<br>
+                    [المحظورات]: تجنب جداول زمنية صارمة بالدقائق لأنها تسبب التوتر.<br>
+                    كيف تنصح طالباً يشعر بالتشتت وضغط الامتحانات؟"
+                </div>
+
+                <p><strong>تقنية "فريق المستشارين" (Multi-Persona):</strong></p>
+                <pre><code>"أريد منك مناقشة فكرة (افتتاح مشروع جديد) من ثلاثة آراء متتالية:
+الخبير التسويقي: يحلل الفكرة من حيث جاذبيتها للجمهور.
+المستشار المالي: يحلل المخاطر والتكلفة.
+المحامي: يوضح المحاذير القانونية.
+اجعل كل شخصية تتحدث بلسانها في فقرة منفصلة."</code></pre>
+
+                <div class="exercise-box">
+                    <strong>📝 ورقة عمل وتطبيق عملي (تمرين الدرس 14)</strong>
+                    <p>اختر مجالاً تهمك الاستشارة فيه واكتب أمراً يبني شخصية متكاملة بـ المعادلة الأربعة: (الهوية + النبرة + القيم + المحظورات). اطرح عليه سؤالاً معقداً ولاحظ كيف يتحدث بلسان تلك الشخصية!</p>
+                </div>
+            </div>
+
+            <div id="lesson-15" class="lesson-card">
+                <span class="lesson-number">الدرس الخامس عشر</span>
+                <h3 class="lesson-title">تقنية سلسلة الأفكار (Chain-of-Thought) وتفكيك المهام</h3>
+                <p>تخيل أنك طلبت من مسؤولي الحسابات حل مسألة رياضية في ثانية واحدة دون مسودة! النتيجة: التخمين أو الخطأ. هذا ما يحدث للنماذج عندما تطلب إجابة مباشرة لمشكلة معقدة.</p>
+
+                <p><strong>تقنية سلسلة الأفكار (Chain-of-Thought - CoT)</strong> هي إجبار النموذج على "التفكير بصوت عالٍ" وعرض خطوات تحليله قبل إعطاء الاستنتاج النهائي.</p>
+
+                <div class="success-box">
+                    <strong>العبارة السحرية (Zero-Shot CoT):</strong><br>
+                    أضف في نهاية أمرك: <em>"فكر في هذه المشكلة خطوة بخطوة قبل إعطاء الإجابة النهائية."</em><br>
+                    (أو بالإنجليزية: "Let's think step by step")
+                </div>
+
+                <p><strong>سلسلة الأفكار بالأمثلة (Few-Shot CoT):</strong></p>
+                <p>للحصول على أعلى مستويات الدقة، أعطِ النموذج مثالاً يوضح طريقة تفكيرك:</p>
+                <pre><code>"سؤال: إذا كان لدينا 3 صناديق، في كل صندوق 5 أكياس، وفي كل كيس 10 تفاحات، واستخدمنا ربع التفاح لصنع عصير، كم تفاحة تبقى؟
+
+طريقة التفكير:
+1. إجمالي الأكياس: 3 × 5 = 15 كيساً
+2. إجمالي التفاح: 15 × 10 = 150 تفاحة
+3. التفاح المستهلك: 150 ÷ 4 = 37.5
+4. التفاح المتبقي: 150 - 37.5 = 112.5
+
+الآن حل المسألة التالية بنفس الطريقة: [مسألتك]"</code></pre>
+
+                <p><strong>تقنية تفكيك المهام المركبة (Task Deconstruction):</strong></p>
+                <p>للمهام الضخمة (إعداد كتاب، خطة تسويقية كاملة):</p>
+                <ol>
+                    <li><strong>الطلب الأول (التخطيط):</strong> "ضع لي خريطة طريق من 5 خطوات لتخطيط المشروع."</li>
+                    <li><strong>الطلب الثاني (التنفيذ):</strong> "ممتاز، لنبدأ بالخطوة الأولى فقط بالتفصيل."</li>
+                    <li><strong>الطلبات المتتالية:</strong> انتقل من خطوة إلى أخرى حتى تكتمل المهمة.</li>
+                </ol>
+
+                <div class="exercise-box">
+                    <strong>📝 ورقة عمل وتطبيق عملي (تمرين الدرس 15)</strong>
+                    <p>اختر أي معضلة عملية واكتب أمرك واختتمه بـ: <em>"اشرح لي خطة تفكيرك خطوة بخطوة قبل إعطاء النتيجة النهائية."</em> لاحظ كيف يعرض المسودة الذهنية وكيف تأتي النتيجة دقيقة!</p>
+                </div>
+
+                <div class="wisdom-box">
+                    سر السرعة في الذكاء الاصطناعي ليس في الركض نحو الإجابة، بل في التمهل لإدراك الطريق. عندما تعلّم الآلة كيف تفكر خطوة بخطوة، فإنك تمنحها عقلية المهندس بدلاً من حماس المبتدئ.
+                </div>
+            </div>
+
+            <div id="lesson-16" class="lesson-card">
+                <span class="lesson-number">الدرس السادس عشر</span>
+                <h3 class="lesson-title">الأوامر السلبية وشجرة الأفكار (Tree of Thoughts)</h3>
+
+                <p><strong>الجزء الأول: الأوامر السلبية (Negative Prompting)</strong></p>
+                <p>الأمر السلبي هو تحديد واضح لما <strong>لا تريد</strong> أن يظهر في المخرج. يضع "حواجز حماية" (Guardrails) تمنع النموذج من الخروج عن المسار.</p>
+
+                <div class="warning-box">
+                    <strong>مثال على الأوامر السلبية في توليد النصوص:</strong><br>
+                    ❌ تجنب مقدمات الحشو مثل "في ظل التقدم التكنولوجي"<br>
+                    ❌ لا تستخدم أي مصطلحات إنجليزية دون ترجمتها<br>
+                    ❌ تجنب المبالغة والعبارات الإنشائية؛ اعتمد على الحقائق<br>
+                    ❌ تجنب الخاتمة التقليدية "وفي الختام نستنتج أن"
+                </div>
+
+                <p><strong>الجزء الثاني: تقنية شجرة الأفكار (Tree of Thoughts - ToT)</strong></p>
+                <p>إذا كانت CoT تمشي في <strong>خط مستقيم</strong> (1→2→3)، فإن ToT تُجبر النموذج على <strong>التفرع في عدة مسارات</strong> بديلة، ومقارنة الإيجابيات والسلبيات لكل مسار، ثم اختيار الأفضل!</p>
+
+                <pre><code>                  ┌──► المسار (أ): [تحليل ➔ تقييم ❌]
+[ المعضلة ]      ├──► المسار (ب): [تحليل ➔ تقييم ❌]
+                  └──► المسار (ج): [تحليل ➔ تقييم ✅]</code></pre>
+
+                <div class="info-box">
+                    <strong>نموذج صيغة Tree of Thoughts Prompt:</strong><br><br>
+                    "أريد منك حل هذه المشكلة باستخدام تقنية شجرة الأفكار:<br>
+                    1. اطرح 3 مسارات أو حلول استراتيجية مختلفة.<br>
+                    2. لكل مسار، فكر في خطوتين إجرائيتين، واذكر مزية وعيباً.<br>
+                    3. أجرِ مقارنة نقدية بين المسارات الثلاثة وقيم كل مسار من 10.<br>
+                    4. اختر المسار الأفضل واشرح سبب اختياره وأعطِ الخطوة الأولى للتنفيذ."
+                </div>
+
+                <div class="exercise-box">
+                    <strong>📝 ورقة عمل وتطبيق عملي (تمرين الدرس 16)</strong>
+                    <p>اختر قراراً تحار فيه واطلب: <em>"استخدم تقنية شجرة الأفكار لمساعدتي في المفاضلة بين [الخيار 1] و[الخيار 2]. بشرط سلبي: تجنب النصائح العامة وركز فقط على التكلفة والوقت والجودة."</em></p>
+                </div>
+            </div>
+
+            <div id="lesson-17" class="lesson-card">
+                <span class="lesson-number">الدرس السابع عشر</span>
+                <h3 class="lesson-title">الهندسة العكسية للأوامر (Reverse Prompting)</h3>
+                <p>كثيراً ما تصادف نصاً تسويقياً مبهراً أو خطة عمل احترافية وتتساءل: <strong>"ما هو الـ Prompt السحري الذي كتبه صاحب هذا النص؟"</strong></p>
+
+                <p><strong>الهندسة العكسية</strong> هي عملية تغذية النموذج بـ "المخرج النهائي" وطلبه أن يعمل كـ "محقق" يرجع للخلف لاستخراج "الأمر الأصلي" الذي أنشأ هذا النص!</p>
+
+                <pre><code>[ المسار الطبيعي ]:  الأمر ➔ [AI] ➔ المخرج
+[ الهندسة العكسية ]: المخرج ➔ [AI] ➔ الأمر</code></pre>
+
+                <div class="success-box">
+                    <strong>نموذج "أمر الهندسة العكسية":</strong><br><br>
+                    "أنت مهندس أوامر محترف. اقرأ النص التالي ثم قم بعزم هندسة عكسية له لاستخراج الـ Prompt الذهبي الذي أدى لكتابة هذا النص.<br><br>
+                    قم بتفكيك النص إلى:<br>
+                    • الدور (Role): من هي الشخصية؟<br>
+                    • السياق (Context): ما هي الخلفية والجمهور؟<br>
+                    • المهمة (Task): ما هو التكليف الرئيسي؟<br>
+                    • القيود (Constraints): ما هي الشروط والنبرة؟<br>
+                    • التنسيق (Format): كيف تم طلب الإخراج؟<br><br>
+                    في النهاية: صغ لي الـ Prompt المكتمل في صندوق نصي واحد.<br><br>
+                    [النص المراد تحليله]: [انسخ وألصق النص هنا]"
+                </div>
+
+                <div class="info-box">
+                    <strong>مثال عملي:</strong><br><br>
+                    <strong>النص المكتشف:</strong> "هل تشعر بالتعب المنتصف اليومي؟ إليك الحل الطبيعي! مشروب الشوفان بالكاكاو الخام – مدعم بالألياف ليعطيك طاقة تدوم 6 ساعات. جربه اليوم واستفد من خصم 20%!"<br><br>
+                    <strong>الـ Prompt المستخرج:</strong><br>
+                    "أنت كاتب إعلانات متمرس في الأغذية الصحية. اكتب نصاً إعلانياً قصيراً. ابدأ بأسئلة تمس مشكلة يعاني منها العميل (التعب)، قدم المنتج كحل طبيعي مع ذكر أهم ميزتين، واختم بطلب إجراء (CTA) يحتوي على عرض خصم."
+                </div>
+
+                <div class="exercise-box">
+                    <strong>📝 ورقة عمل وتطبيق عملي (تمرين الدرس 17)</strong>
+                    <p>اختر أي مقال ممتاز أو منشور ناجح من شبكات التواصل. ألصق "أمر الهندسة العكسية" متبوعاً بالنص. خذ الـ Prompt المكتشف وجربه على موضوع جديد!</p>
+                </div>
+
+                <div class="wisdom-box">
+                    الذكاء في عصر الذكاء الاصطناعي ليس في ابتكار كل شيء من الصفر، بل في امتلاك العقلية التي تستطيع تفكيك النجاح وإعادة تركيبه وتطويره ليخدم أهدافك بكفاءة أعلى.
+                </div>
+            </div>
+        </section>
+
+        <!-- الفصل الرابع -->
+        <section id="chap-4" class="book-section">
+            <h2 class="section-header">📘 الفصل الرابع: أدوات الذكاء الاصطناعي المساندة والإنتاجية</h2>
+
+            <div id="lesson-18" class="lesson-card">
+                <span class="lesson-number">الدرس الثامن عشر</span>
+                <h3 class="lesson-title">الذكاء الاصطناعي التوليدي للبصريات – عالم صُناع الصور</h3>
+                <p>لم يعد تصميم الصور الاحترافية يقتصر على برامج معقدة تتطلب سنوات من التعلم. اليوم، بفضل نماذج <strong>Text-to-Image</strong>، يمكنك تحويل أي فكرة إلى صورة واقعية أو لوحة فنية في ثوانٍ.</p>
+
+                <div class="table-wrap">
+                    <table>
+                        <tr><th>الأداة</th><th>سهولة الاستخدام</th><th>الواقعية</th><th>اللغة العربية</th><th>التكلفة</th></tr>
+                        <tr><td><strong>DALL-E 3</strong></td><td>⭐⭐⭐⭐⭐</td><td>عالية جداً</td><td>ممتازة</td><td>مجاني بحدود</td></tr>
+                        <tr><td><strong>Midjourney</strong></td><td>⭐⭐⭐</td><td>👑 الأقوى</td><td>ضعيفة</td><td>اشتراك مدفوع</td></tr>
+                        <tr><td><strong>Leonardo.ai</strong></td><td>⭐⭐⭐⭐</td><td>ممتازة</td><td>متوسطة</td><td>رصيد يومي مجاني</td></tr>
+                    </table>
+                </div>
+
+                <p><strong>المعادلة السحرية لكتابة أمر توليد صور احترافي:</strong></p>
+                <div class="success-box">
+                    <strong>[ الموضوع الرئيسي ] + [ البيئة والخلفية ] + [ الأسلوب الفني ] + [ الإضاءة والنمط ] + [ تفاصيل العدسة والزاوية ]</strong>
+                </div>
+
+                <div class="info-box">
+                    <strong>❌ الأمر العادي:</strong> "صورة لطبق سلطة صحي."<br><br>
+                    <strong>✅ الأمر البصري الهندسي:</strong><br>
+                    "لقطة فوتوغرافية احترافية لطبق سلطة خضراء طازجة تحتوي على أفوكادو وطماطم كرزية وقطرات زيت زيتون. موضوعة على طاولة خشبية ريفية دافئة. لقطة سينمائية تصوير أطعمة (Food Photography)، إضاءة ناعمة طبيعية من نافذة جانبية. مصورة بعدسة 50mm مع خلفية ضبابية (Bokeh)، بدقة 8k."
+                </div>
+
+                <p><strong>كلمات مفتاحية ترفع الجودة فوراً:</strong></p>
+                <ul>
+                    <li><strong>للواقعية:</strong> Cinematic, Hyper-realistic, 8k, Photorealistic</li>
+                    <li><strong>للإضاءة:</strong> Golden hour, Volumetric lighting, Studio lighting</li>
+                    <li><strong>للتصميم:</strong> Minimalist, Vector illustration, 3D render, Pixar style</li>
+                </ul>
+
+                <div class="exercise-box">
+                    <strong>📝 ورقة عمل وتطبيق عملي (تمرين الدرس 18)</strong>
+                    <p>افتح Bing Image Creator أو DALL-E في ChatGPT. اختر فكرة صورة تخدم مجالك وقم بصياغة الوصف بالاعتماد على الهيكل الخماسي. جرب توليد الصورة!</p>
+                </div>
+            </div>
+
+            <div id="lesson-19" class="lesson-card">
+                <span class="lesson-number">الدرس التاسع عشر</span>
+                <h3 class="lesson-title">هندسة الصوت وتوليد الكلام (Text-to-Speech & Voice Cloning)</h3>
+                <p>لفترات طويلة، كانت برامج "تحويل النص إلى صوت" تعاني من الصوت "الآلي" الجاف. اليوم، بفضل نماذج مثل <strong>ElevenLabs</strong> و <strong>Murf.ai</strong>، أصبح الذكاء الاصطناعي قادراً على:</p>
+                <ul>
+                    <li>قراءة النصوص بلغة طبيعية 100% مع مراعاة علامات الترقيم.</li>
+                    <li>استنساخ صوت أي شخص (Voice Cloning) بضع دقائق تسجيل فقط.</li>
+                    <li>التحكم بدقة في المشاعر، النبرة، وسرعة الحديث.</li>
+                </ul>
+
+                <div class="table-wrap">
+                    <table>
+                        <tr><th>المنصة</th><th>أبرز المميزات</th><th>أفضل استخدام</th></tr>
+                        <tr><td><strong>ElevenLabs</strong> 👑</td><td>أقوى واقعية صوتية، دعم استثنائي للعربية، التحكم في المشاعر</td><td>التعليق الصوتي، الكتب الصوتية</td></tr>
+                        <tr><td><strong>Murf.ai</strong></td><td>واجهة احترافية، مزامنة مع الفيديو، مكتبة أصوات جاهزة</td><td>العروض التقديمية، الشروحات</td></tr>
+                        <tr><td><strong>Speechify</strong></td><td>القراءة السريعة، الاستماع للمستندات والـ PDFs</td><td>تحويل الكتب لمحتوى صوتي</td></tr>
+                    </table>
+                </div>
+
+                <p><strong>تقنية استنساخ الصوت (Voice Cloning):</strong></p>
+                <ol>
+                    <li><strong>تسجيل عينة صوتية:</strong> 1-3 دقائق في مكان هادئ بدون ضوضاء.</li>
+                    <li><strong>رفع العينة:</strong> على ElevenLabs في قسم Instant Voice Cloning.</li>
+                    <li><strong>توليد النص:</strong> اكتب أي نص جديد وسينطقه بنفس البصمة الصوتية!</li>
+                </ol>
+
+                <div class="info-box">
+                    <strong>إعدادات النطق للحصول على صوت طبيعي 100%:</strong><br><br>
+                    <strong>الاستقرار (Stability):</strong> 80-100% للتقارير الرسمية | 40-50% للقصص الحيوية<br>
+                    <strong>التوضيح (Clarity):</strong> 70-85% للحفاظ على نبرة الصوت الأصلية<br>
+                    <strong>التشكيل:</strong> تشكيل أواخر الكلمات يمنع الخطأ النحوي<br>
+                    <strong>الفواصل (،):</strong> تعطي النموذج فرصة لأخذ نفس طبيعي
+                </div>
+
+                <div class="warning-box">
+                    <strong>⚠️ تحذير أخلاقي وقانوني:</strong><br>
+                    استنساخ أصوات الآخرين دون إذن كتابي هو انتهاك جسيم للخصوصية. استعمل هذه التقنية لصوتك الشخصي فقط أو لأصوات صرح لك أصحابها باستخدامها.
+                </div>
+
+                <div class="exercise-box">
+                    <strong>📝 ورقة عمل وتطبيق عملي (تمرين الدرس 19)</strong>
+                    <p>افتح ElevenLabs (يوفر حساباً مجانياً). اكتب نصاً قصيراً مشوقاً (فقرة من كتابك أو مقدمة درس). استخدم الفواصل والحركات للتحكم في وقفات الصوت واستمع للنتيجة!</p>
+                </div>
+            </div>
+
+            <div id="lesson-20" class="lesson-card">
+                <span class="lesson-number">الدرس العشرون</span>
+                <h3 class="lesson-title">إنتاج وإنشاء الفيديو بالذكاء الاصطناعي (AI Video Generation)</h3>
+                <p>حتى وقت قريب، كان إنشاء مقاطع فيديو يتطلب فرق عمل متخصصة ومعدات باهظة. اليوم، تستطيع بنماذج توليد الفيديو أن تكتب وصفتك أو ترفق صورة مرجعية، ليقوم النموذج بفهم حركة الفيزياء وإنشاء مقطع مرئي دقيق.</p>
+
+                <p><strong>ثلاثة أساليب رئيسية للتوليد:</strong></p>
+                <ul>
+                    <li><strong>النص إلى فيديو (Text-to-Video):</strong> تحويل الوصف الكتابي مباشرة إلى مشهد متحرك.</li>
+                    <li><strong>الصورة إلى فيديو (Image-to-Video):</strong> إعطاء صورة ثابتة وتوجيهه لتحريكها (الأسلوب الأقوى).</li>
+                    <li><strong>الفيديو إلى فيديو (Video-to-Video):</strong> تعديل نمط أو عناصر فيديو حالي.</li>
+                </ul>
+
+                <div class="table-wrap">
+                    <table>
+                        <tr><th>المحرك</th><th>أبرز المميزات</th><th>أفضل استخدام</th></tr>
+                        <tr><td><strong>Runway (Gen-4)</strong></td><td>أدوات تحكم هائلة، Motion Brush، ثبات الشخصيات</td><td>الاستديوهات، كليبات الإعلانات</td></tr>
+                        <tr><td><strong>Google Veo 3</strong></td><td>دقة سينمائية، دمج الصوت المحيط تلقائياً</td><td>المشاهد السينمائية عالية الجودة</td></tr>
+                        <tr><td><strong>Kling AI</strong></td><td>تفوق في حركة أجساد البشر، مقاطع طويلة</td><td>Reels / Shorts والقصص الممتدة</td></tr>
+                        <tr><td><strong>Luma Dream Machine</strong></td><td>سلاسة وسرعة في حركة الكاميرا</td><td>مشاهد الطبيعة والمؤثرات البصرية</td></tr>
+                        <tr><td><strong>OpenAI Sora</strong></td><td>الحفاظ على تفاصيل المشهد والربط الزمني</td><td>اللقطات السينمائية المعقدة</td></tr>
+                    </table>
+                </div>
+
+                <p><strong>المعادلة السحرية لأمر فيديو احترافي:</strong></p>
+                <div class="success-box">
+                    <strong>[ موضوع المشهد ] + [ حركية الموضوع ] + [ حركة الكاميرا ] + [ الإضاءة والإطار السينمائي ]</strong>
+                </div>
+
+                <div class="info-box">
+                    <strong>مصطلحات حركة الكاميرا:</strong><br>
+                    • <strong>Zoom In/Out:</strong> التقريب أو الابتعاد<br>
+                    • <strong>Pan Left/Right:</strong> تحريك الكاميرا أفقياً<br>
+                    • <strong>Dolly In / Tracking Shot:</strong> تتبع الكاميرا للهدف أثناء حركته<br>
+                    • <strong>Slow Motion:</strong> تحريك المشهد بالتصوير البطيء
+                </div>
+
+                <div class="success-box">
+                    <strong>💡 نصيحة ذهبية – استراتيجية Image-to-Video:</strong><br><br>
+                    1. قم بتوليد الصورة الثابتة أولاً بـ DALL-E أو Midjourney<br>
+                    2. ارفع الصورة إلى Runway أو Kling<br>
+                    3. اكتب وصفاً للحركة فقط: "تحريك البخار المتصاعد مع دوران الكاميرا 360 درجة"<br><br>
+                    بهذه الطريقة تثبت شكل العناصر 100% وتتحكم فقط في الحركة!
+                </div>
+
+                <div class="exercise-box">
+                    <strong>📝 ورقة عمل وتطبيق عملي (تمرين الدرس 20)</strong>
+                    <p>افتح Kling AI أو Runway (تجربة مجانية). اختر صورة جيدة أو أنشئ واحدة بـ DALL-E. ارفعها واكتب وصفاً دقيقاً لحركة عنصر واحد فقط مع حركة كاميرا بسيطة (مثلاً: Zoom in هادئ).</p>
+                </div>
+            </div>
+
+            <div id="lesson-21" class="lesson-card">
+                <span class="lesson-number">الدرس الحادي والعشرون</span>
+                <h3 class="lesson-title">أدوات الإنتاجية – تنظيم المعرفة، تلخيص الـ PDFs، والعروض التقديمية</h3>
+                <p>القوة الحقيقية للذكاء الاصطناعي في بيئة العمل تكمن في رفع <strong>الإنتاجية الشخصية</strong>، وتحويل جبال الملاحظات والملفات إلى مخرجات منظمة وجاهزة.</p>
+
+                <p><strong>1. Google NotebookLM – العقل الاصطناعي الثاني:</strong></p>
+                <p>على عكس ChatGPT، فإن NotebookLM يعمل <strong>فقط داخل الملفات التي ترفعها</strong> (Grounded AI). لا يبحث في النت بشكل عشوائي.</p>
+                <ul>
+                    <li><strong>الربط بالمصادر:</strong> يعطيك الإجابة مع رقم يربطك بالسطر والصفحة بالضبط.</li>
+                    <li><strong>Audio Overview / Podcasts:</strong> يحول مستنداتك إلى حوار صوتي ممتع بين شخصين!</li>
+                    <li><strong>Studio Outputs:</strong> خرائط ذهنية، ملخصات، بطاقات استذكار (Flashcards)، واختبارات تفاعلية.</li>
+                </ul>
+
+                <p><strong>2. Gamma App – صناعة العروض التقديمية التلقائية:</strong></p>
+                <p>تحويل فكرة أو مستند إلى عرض تقديمي مصمم بالكامل في أقل من دقيقة:</p>
+                <ol>
+                    <li>اختر: Presentation أو Document أو Webpage.</li>
+                    <li>اكتب فكرة العرض (مثال: "عرض تقديمي عن خطوات فتح مطعم محلي").</li>
+                    <li>راجع الهيكل المقترح واضغط على التوليد!</li>
+                </ol>
+
+                <p><strong>3. ChatPDF & Claude – استجواب ملفات PDF الضخمة:</strong></p>
+                <ul>
+                    <li><strong>ChatPDF:</strong> رفع أي ملف PDF وبدء محادثة فورية للبحث عن قوانين وشروط وتواريخ محددة.</li>
+                    <li><strong>Claude:</strong> نافذة سياق ضخمة جداً مثالية لقراءة الروايات والكتب وتلخيص الفصول.</li>
+                </ul>
+
+                <div class="table-wrap">
+                    <table>
+                        <tr><th>الأداة</th><th>التخصص</th><th>أفضل حالة استخدام</th></tr>
+                        <tr><td>NotebookLM</td><td>إدارة المعرفة الشخصية</td><td>كتابة الأبحاث، المذاكرة، تلخيص الكتب</td></tr>
+                        <tr><td>Gamma App</td><td>توليد الشرائح التفاعلية</td><td>العروض التقديمية للعمل والمقترحات</td></tr>
+                        <tr><td>ChatPDF / Claude</td><td>قراءة واستجواب المستندات</td><td>مراجعة العقود، التقارير المالية</td></tr>
+                    </table>
+                </div>
+
+                <div class="exercise-box">
+                    <strong>📝 ورقة عمل وتطبيق عملي (تمرين الدرس 21)</strong>
+                    <p>افتح Gamma.app واختار Generate. اكتب: "أهمية الذكاء الاصطناعي في حياتنا اليومية". راجع عناوين الشرائح واضغط على التوليد. لاحظ كيف يتم إنهاء التصميم والنصوص والصور خلال ثوانٍ!</p>
+                </div>
+            </div>
+
+            <div id="lesson-22" class="lesson-card">
+                <span class="lesson-number">الدرس الثاني والعشرون</span>
+                <h3 class="lesson-title">الذكاء الاصطناعي وإعداد الكتب الرقمية والمصنفات التعليمية</h3>
+                <p>كان تأليف كتاب رقمي يتطلب شهوراً من التجميع والكتابة والتصميم. اليوم، الذكاء الاصطناعي يعمل كـ <strong>"فريق تحرير وتصميم كامل"</strong> يساندك في كافة مراحل الإنتاج.</p>
+
+                <p><strong>استراتيجية "الهندسة العكسية للكتاب" (Book Outline Prompting):</strong></p>
+                <p>أكبر خطأ: طلب كتابة كتاب كامل في أمر واحد → نتيجة سطحية. <strong>الطريق الاحترافي:</strong></p>
+                <ol>
+                    <li><strong>توليد الفهارس والفصول</strong> (Outline)</li>
+                    <li><strong>كتابة كل فصل على حدة</strong> (Drafting)</li>
+                    <li><strong>التدقيق والتنقيح</strong> (Editing)</li>
+                    <li><strong>إعداد المحتوى البصري والغلاف</strong> (Visuals)</li>
+                    <li><strong>التنسيق والنشر الرقمي</strong> (Publishing)</li>
+                </ol>
+
+                <div class="info-box">
+                    <strong>أمر بناء الفهرس الهيكلي:</strong><br><br>
+                    "أنا بصدد تأليف كتاب رقمي موجه لـ [الجمهور]. موضوع الكتاب: [العنوان].<br>
+                    بصفتك رئيس تحرير خبير، اصنع لي فهرساً شاملاً يتكون من:<br>
+                    • عنوان جذاب مع 3 عناوين فرعية<br>
+                    • 4-5 فصول رئيسية<br>
+                    • 3-4 دروس/عناوين فرعية لكل فصل<br>
+                    • الهدف التعليمي لكل فصل"
+                </div>
+
+                <p><strong>كيف تجعل محتوى الكتاب غنياً وممتعاً؟</strong></p>
+                <ul>
+                    <li><strong>الأمثلة الواقعية:</strong> اطلب إدراج أمثلة من الحياة العملية.</li>
+                    <li><strong>الجداول والمقارنات:</strong> لتسهيل الشرح والقراءة السريعة.</li>
+                    <li><strong>النصائح والإضاءات:</strong> فقرات "حكمة الدرس" أو "إضاءة سريعة".</li>
+                    <li><strong>التمرين التطبيقي:</strong> ورقة عمل في نهاية كل درس.</li>
+                </ul>
+
+                <div class="success-box">
+                    <strong>خريطة طريق تحويل الكتاب إلى منصة تفاعلية:</strong><br><br>
+                    [ النص المكتوب ] ➔ [ غلاف بصري من DALL-E ] ➔ [ نسخة صوتية من ElevenLabs ] ➔ [ عرض تقديمي من Gamma ]<br><br>
+                    تحول الفكرة الواحدة إلى حزمة معرفية متكاملة (نص، صوت، صورة، عرض تفاعلي)!
+                </div>
+
+                <div class="exercise-box">
+                    <strong>📝 ورقة عمل وتطبيق عملي (تمرين الدرس 22)</strong>
+                    <p>حدد موضوعاً تتقنه. استخدم "أمر بناء الفهرس الهيكلي" على ChatGPT. اختر درساً واحداً واطلب كتابته بالكامل مع الأمثلة والجداول والتطبيقات. ستجد بين يديك مسودة أولى لكتاب احترافي!</p>
+                </div>
+
+                <div class="wisdom-box">
+                    الذكاء الاصطناعي لن يحل محل المؤلف صاحب الشغف، بل هو القلم الذهبي والورقة السحرية التي تمكنه من إيصال علمه وخبراته لأكبر عدد من البشر في أقصر وقت ممكن.
+                </div>
+            </div>
+        </section>
+
+        <!-- الفصل الخامس -->
+        <section id="chap-5" class="book-section">
+            <h2 class="section-header">📕 الفصل الخامس: الأخلاقيات، التحديات، ومستقبل الذكاء الاصطناعي</h2>
+
+            <div id="lesson-23" class="lesson-card">
+                <span class="lesson-number">الدرس الثالث والعشرون</span>
+                <h3 class="lesson-title">أخلاقيات الذكاء الاصطناعي، التحيز، والتحقق من صحة المعلومات</h3>
+                <p>مع كل القوة التي توفرها نماذج الذكاء الاصطناعي، يبقى السؤال الأهم: <strong>هل كل ما ينتجه صحيح، عادل، وآمن؟</strong> الذكاء الاصطناعي ليس كياناً واعياً؛ بل هو نموذج رياضي تدرب على ملايين البيانات من الإنترنت، وقد تعكس هذه البيانات أخطاء وتحيزات بشرية.</p>
+
+                <p><strong>ظاهرة "الهلوسة الرقمية" (AI Hallucination):</strong></p>
+                <p>الهلوسة هي <strong>اختراع النموذج لمعلومات أو مصادر غير موجودة</strong> في الواقع، وتغليفها بأسلوب واثق للغاية يجعلك تصدقها!</p>
+
+                <div class="warning-box">
+                    <strong>⚠️ مثال على الهلوسة:</strong><br>
+                    قد تطلب: "اذكر 3 أبحاث نشرها العالم الفلاني عام 2021."<br>
+                    فيقوم بكتابة أسماء أبحاث تبدو أكاديمية ومقنعة، لكن عند البحث عنها تجد أنها <strong>عناوين وهمية</strong> صاغها النموذج تلقائياً!
+                </div>
+
+                <p><strong>أنواع التحيز الرقمي (AI Bias):</strong></p>
+                <ul>
+                    <li><strong>التحيز الثقافي:</strong> ترجيح المفاهيم الغربية على حساب الثقافات الشرقية.</li>
+                    <li><strong>التحيز اللغوي:</strong> مخرجات أكثر دقة بالإنجليزية مقارنة بالعربية إذا لم يتم تدريب النموذج بجودة عالية.</li>
+                    <li><strong>التحيز النمطي:</strong> ربط وظائف أو صفات بجنس أو جنسية محددة بناءً على الصور النمطية القديمة.</li>
+                </ul>
+
+                <div class="success-box">
+                    <strong>دليل التحقق من صحة البيانات (Fact-Checking Toolkit):</strong><br><br>
+                    1. <strong>قاعدة الـ 20%:</strong> اعتمد على AI في 80% من المسودة، واجعل 20% للتدقيق البشري الكامل.<br>
+                    2. <strong>استجواب المصادر:</strong> لا تقبل أي دراسة أو رقم دون رابط المصدر الأصلي، ثم تحقق بنفسك.<br>
+                    3. <strong>الهندسة العكسية:</strong> اسأل في جلسة جديدة: "ما مدى صحة هذه المعلومة؟ وهل هناك آراء تُفنّدها؟"<br>
+                    4. <strong>الأمانة العلمية:</strong> تجنب نسب المقالات بالكامل للـ AI دون مراجعة وإضافة لمستك الشخصية.
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <tr><th>العنصر</th><th>دور الذكاء الاصطناعي</th><th>دور الإنسان</th></tr>
+                        <tr><td>جمع البيانات</td><td>سريع، شامل، يوفر الوقت</td><td>اختيار التوجه وتحديد النطاق</td></tr>
+                        <tr><td>دقة الأرقام</td><td>معرض للهلوسة والخطأ</td><td>التحقق والتأكد 100% من المراجع</td></tr>
+                        <tr><td>القيم والأخلاق</td><td>لا يمتلك حساً أخلاقياً ذاتياً</td><td>الرقابة الأخلاقية والشرعية والتربوية</td></tr>
+                        <tr><td>الأسلوب واللمسة</td><td>يتبع الأوامر المكتوبة</td><td>بث الروح، التجربة الواقعية، والشغف</td></tr>
+                    </table>
+                </div>
+
+                <div class="exercise-box">
+                    <strong>📝 ورقة عمل وتطبيق عملي (تمرين الدرس 23)</strong>
+                    <p>اسأل أي نموذج AI عن موضوع نادر واطلب: <em>"أعطني 3 كتب ورسائل ماجستير تناولت هذا الموضوع بالتفصيل مع أسماء المؤلفين وسنوات النشر."</em> ثم ابحث عن هذه المراجع في Google. لاحظ هل جميعها حقيقية أم أن بعضها كان نتاج "هلوسة"!</p>
+                </div>
+
+                <div class="wisdom-box">
+                    الذكاء الاصطناعي يمنحك سرعة الفهد، لكن العقل البشري الواعي والضمير الأخلاقي هما من يحددان اتجاه الطريق. التكنولوجيا بلا أمانة علمية مجرد ضجيج.
+                </div>
+            </div>
+
+            <div id="lesson-24" class="lesson-card">
+                <span class="lesson-number">الدرس الرابع والعشرون</span>
+                <h3 class="lesson-title">الملكية الفكرية، الخصوصية، والأمان الرقمي</h3>
+                <p>مع الانتشار الواسع لاستخدام نماذج الذكاء الاصطناعي، ظهرت تساؤلات قانونية وأخلاقية حاسمة: <strong>هل ما ينتجه الـ AI مملوك لك؟ وماذا يحدث للبيانات الحساسة التي ترفعها؟</strong></p>
+
+                <p><strong>قوانين الملكية الفكرية (Intellectual Property):</strong></p>
+                <ul>
+                    <li><strong>حقوق المؤلف:</strong> الأعمال المنتجة بالكامل بواسطة AI دون تدخل بشري جوهري <strong>لا تحصل</strong> على حماية الملكية الفكرية الكاملة.</li>
+                    <li><strong>المنتج المشترك:</strong> عندما يقوم الإنسان بوضع اللمسة الإبداعية، التعديل، والتنظيم البشري الجوهري، يُصبح المنتج صنيعة مشتركة تحظى بالحماية.</li>
+                    <li><strong>المواد المحمية:</strong> إذا طلبت استنساخ أسلوب كاتب محدد أو تصميم مملوك لشركة أخرى، قد تقع في <strong>مخالفة حقوق النشر</strong>.</li>
+                </ul>
+
+                <div class="warning-box">
+                    <strong>⚠️ القاعدة الذهبية الأهم:</strong><br><br>
+                    "كل ما تكتبه أو ترفعه في صندوق محادثة نماذج الذكاء الاصطناعي العامة <strong>قد يُستخدم لتدريب النموذج مجدداً</strong>، إلا إذا قمت بإيقاف ذلك يدوياً!"
+                </div>
+
+                <p><strong>المحذورات الأربعة التي يُمنع مشاركتها مع الـ AI:</strong></p>
+                <ol>
+                    <li><strong>كلمات المرور ومفاتيح التشفير (API Keys):</strong> لا تدخل أي مفتاح برمجي أو كلمة سر حقيقية.</li>
+                    <li><strong>البيانات المالية الحساسة:</strong> أرقام البطاقات البنكية، البيانات الحسابية السرية.</li>
+                    <li><strong>بيانات الهوية الشخصية (PII):</strong> أرقام الهويات، العناوين، السجلات الطبية.</li>
+                    <li><strong>الأسرار التجارية:</strong> الأكواد البرمجية للشركات أو الخطط الاستراتيجية غير المعلنة.</li>
+                </ol>
+
+                <div class="info-box">
+                    <strong>كيف تحمي خصوصيتك؟</strong><br><br>
+                    <strong>في ChatGPT:</strong> Settings ➔ Data Controls ➔ أوقف "Improve the model for everyone"<br>
+                    <strong>في Gemini:</strong> أوقف Gemini Apps Activity أو امسح السجل أولاً بأول<br>
+                    <strong>للمؤسسات:</strong> استخدم اشتراكات Enterprise/Teams التي تضمن عدم استخدام البيانات في التدريب
+                </div>
+
+                <p><strong>كشف المحتوى التوليدي والوسم الرقمي:</strong></p>
+                <ul>
+                    <li><strong>SynthID (Google):</strong> علامة مائية غير مرئية داخل الصور والصوت والفيديو المولد بالـ AI.</li>
+                    <li><strong>C2PA / Content Credentials:</strong> سجلات آمنة تُدمج داخل الملفات لتوضيح التاريخ التوليدي والمصدر.</li>
+                </ul>
+
+                <div class="exercise-box">
+                    <strong>📝 ورقة عمل وتطبيق عملي (تمرين الدرس 24)</strong>
+                    <p>افتح ChatGPT أو Gemini. ادخل إلى Settings ➔ Data Controls. قم بإيقاف خيار مشاركة محادثاتك في تدريب النموذج العام. مراجعة النصوص قبل نشرها للتأكد من خلوها من أرقام حقيقية خاصة.</p>
+                </div>
+
+                <div class="wisdom-box">
+                    الأمان الرقمي ليس معوقاً للإبداع، بل هو الدرع الذي يحمي أفكارك وخصوصيتك. استخدم الذكاء الاصطناعي بكل قوته، ولكن بوعي الحارس الحرص على أسراره.
+                </div>
+            </div>
+
+            <div id="lesson-25" class="lesson-card">
+                <span class="lesson-number">الدرس الخامس والعشرون</span>
+                <h3 class="lesson-title">مستقبلك مع الذكاء الاصطناعي – كيف تتأقلم وتزدهر في عالم يتغير؟</h3>
+                <p>ترددت تخوفات كثيرة حول قدرة الذكاء الاصطناعي على أخذ الوظائف. لكن الحقيقة المثبتة:</p>
+
+                <div class="success-box" style="font-size: 1.1rem;">
+                    <strong>"الذكاء الاصطناعي لن يستبدل الإنسان.. ولكن الإنسان الذي يتقن استخدام الذكاء الاصطناعي هو من سيستبدل الإنسان الذي يرفض مواكبته!"</strong>
+                </div>
+
+                <p>نحن لا نعيش عصر "استبدال البشر"، بل عصر <strong>"تعزيز القدرات البشرية" (Human Augmentation)</strong>؛ حيث يتحول الفرد الواحد الذي يملك مهارات AI إلى "فريق كامل" قادر على الإنجاز والإبداع.</p>
+
+                <p><strong>المهارات البشرية النادرة التي لا يستطيع AI تقليدها:</strong></p>
+                <div class="table-wrap">
+                    <table>
+                        <tr><th>المهارة</th><th>الوصف</th></tr>
+                        <tr><td>التفكير النقدي والرؤية الاستراتيجية</td><td>الإنسان هو من يطرح الأسئلة الذكية ويحدد المسار ويفكك المعضلات</td></tr>
+                        <tr><td>الذكاء العاطفي والتواصل الإنساني</td><td>الآلة لا تشعر، ولا تمتلك الحس الإنساني والتعاطف الذي يبني الثقة</td></tr>
+                        <tr><td>الأصالة والتجربة الحية</td><td>كتاباتك، تجاربك، مشاعرك، وإخلاصك في العمل – لا يمكن لنموذج رياضي أن يستنسخها</td></tr>
+                    </table>
+                </div>
+
+                <p><strong>الخارطة الخماسية للنجاح المستدام في عصر الذكاء الاصطناعي:</strong></p>
+                <ol>
+                    <li><strong>التعلم المستمر (Lifelong Learning):</strong> اجعل لك ورشة عمل أسبوعية (ولو ساعة) لتجربة الأدوات الجديدة.</li>
+                    <li><strong>بناء "العقل الثاني" (Second Brain):</strong> استخدم NotebookLM لتخزين أفكارك وملخصاتك وربطها ببعضها.</li>
+                    <li><strong>الجمع بين التخصص والـ AI (Domain + AI):</strong> كن "المتخصص في مجالك + المحترف في أدوات AI المخصصة له". هذا الدمج هو سر القوة!</li>
+                    <li><strong>التركيز على المخرجات لا الأداة (Focus on Value):</strong> الأداة تتبدل، أما القيمة الحقيقية التي تقدمها فهي الأساس.</li>
+                    <li><strong>الأمانة والبركة في العلم:</strong> انقل هذا العلم وغيرك به، واجعل كل ما تنتجه وسيلة للنفع والخير.</li>
+                </ol>
+
+                <div class="info-box">
+                    <strong>ملخص الرحلة المعرفية الكاملة:</strong><br><br>
+                    [ الفصل 1: المفاهيم والأساسيات ] ➔ [ الفصل 2: ChatGPT للمبتدئين ] ➔ [ الفصل 3: هندسة الأوامر المتقدمة ] ➔ [ الفصل 4: الأدوات المساندة والإنتاجية ] ➔ [ الفصل 5: الأخلاقيات والمستقبل ]<br><br>
+                    تعلمت كيف تفكر الآلة، وكيف تنتقل من الأوامر العشوائية إلى الهندسة الخماسية المتقنة. امتلكت مهارات CoT وToT والهندسة العكسية. توسعت في الوسائط متعددة (الصور، الصوت، الفيديو، العروض التقديمية). وتسلحت بالوعي الأخلاقي والأمان الرقمي.
+                </div>
+
+                <div class="exercise-box">
+                    <strong>📝 ورقة عمل وختام الكتاب (التطبيق النهائي):</strong>
+                    <p>افتح مفكرتك واكتب <strong>ثلاثة أهداف رئيسية</strong> تريد إنجازها في عملك أو مشروعك الشخصي خلال الأشهر القادمة باستخدام أدوات الذكاء الاصطناعي. حدد <strong>أداة واحدة</strong> رئيسية تناسب شغفك وابدأ بإتقانها يومياً.</p>
+                </div>
+
+                <div class="wisdom-box">
+                    الذكاء الاصطناعي أداة، تماماً كالقلم والفرشاة؛ والقلم لا يكتب من تلقاء نفسه، بل يكتب ما يمليه عليه قلب الكاتب وعقله. اجعل ذكاءك الاصطناعي خطوة لنشر الخير، ورفع كفاءتك، وخدمة أمتك، وترك أثر طيب يدوم.
+                </div>
+            </div>
+        </section>
+
+        <!-- الخاتمة -->
+        <section id="outro" class="book-section">
+            <h2 class="section-header">🏁 الخاتمة والرسالة الختامية</h2>
+            <div class="lesson-card" style="text-align: center; border: 2px solid var(--accent-gold); background: linear-gradient(145deg, rgba(245,158,11,0.05), var(--bg-card));">
+                <p style="font-size: 1.2rem; line-height: 2.2; color: var(--text-main);">
+                    تم بحمد الله وتوفيقه وفضله إتمام هذا الكتاب التعليمي المكتمل.<br>
+                    نسأل الله أن يجعله شاهداً لك لا عليك،<br>
+                    وأن ينفع به كل طالب علم وباحث عن الارتقاء.<br>
+                    <strong style="color: var(--accent-gold);">لا تنسونا من صالح دعائكم.</strong>
+                </p>
+                <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--border-light);">
+                    <p style="color: var(--accent-gold); font-weight: 900; font-size: 1.3rem;">محمود مبارك سيد</p>
+                    <p style="color: var(--accent-cyan); font-weight: 700; font-size: 1.1rem;">MASTER AI</p>
+                    <p style="color: var(--text-muted); margin-top: 10px; font-size: 0.9rem;">📧 dedocomback@gmail.com</p>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>جميع الحقوق محفوظة للمؤلف © 2026 | متاح مجاناً لوجه الله تعالى للنشر والتوزيع النافع</p>
+            <p style="margin-top: 10px; font-size: 0.8rem;">هذا الكتاب مقدم كصدقة جارية – نسأل الله القبول والتوفيق</p>
+        </footer>
+
+    </main>
+
+    <script>
+        // Scroll Progress Bar
+        window.addEventListener('scroll', function() {
+            var winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            var height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            var scrolled = (winScroll / height) * 100;
+            document.getElementById("progress-bar").style.width = scrolled + "%";
+        });
+
+        // Back to Top Button
+        var backToTop = document.getElementById("backToTop");
+        window.addEventListener('scroll', function() {
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+        function scrollToTop() {
+            document.body.scrollTop = 0;
+            document.documentElement.scrollTop = 0;
+        }
+
+        // Mobile Sidebar Toggle
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+        }
+        function closeSidebar() {
+            if (window.innerWidth <= 992) {
+                document.getElementById('sidebar').classList.remove('open');
+            }
+        }
+
+        // Active Navigation Link
+        var sections = document.querySelectorAll('section[id], div[id]');
+        var navLinks = document.querySelectorAll('.nav-links li a');
+        window.addEventListener('scroll', function() {
+            var current = '';
+            sections.forEach(function(section) {
+                var sectionTop = section.offsetTop;
+                var sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+            navLinks.forEach(function(link) {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
